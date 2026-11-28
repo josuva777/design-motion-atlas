@@ -1,43 +1,19 @@
 {
   "mcpServers": {
+    "design-motion-atlas": {
+      "command": "node",
+      "args": ["mcp-server/index.mjs"],
+      "description": "Design Motion Atlas v8.0 3-Tool Code-Mode MCP (dispatches 28+ UI, Context7, taste-skill, video-cinema, ffmpeg, and Visual QA SDK modules in <1k tokens)."
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "description": "Upstash Context7 live library documentation MCP (GSAP, Lenis, Tailwind v4, React 19, Three.js, Remotion)."
+    },
     "chrome-devtools": {
       "command": "npx",
-      "args": [
-        "-y",
-        "chrome-devtools-mcp@1.12.0"
-      ]
-    },
-    "shadcn": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "shadcn@2.5.0",
-        "mcp"
-      ]
-    },
-    "21st-dev": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@21st-dev/cli@0.2.0",
-        "mcp"
-      ]
-    },
-    "designlang": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "designlang@13.3.2",
-        "mcp"
-      ]
-    },
-    "dembrandt": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "dembrandt@1.4.0",
-        "mcp"
-      ]
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "description": "Live browser inspection, console/FPS telemetry, and 360x800 + 1440x900 visual verification."
     }
   }
 }

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Motion Atlas v7.0 — Live WebGL, Scroll-as-Video & Tactile Mobile Showcase</title>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&f[]=cabinet-grotesk@700,800&f[]=switzer@400,500,600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --canvas: #0b0d14;
+      --elevated: #141824;
+      --ink: #f6f4ef;
+      --muted: #8b93a7;
+      --accent: #e59a4b;
+      --accent-soft: rgba(229, 154, 75, 0.16);
+      --border: rgba(255, 255, 255, 0.11);
+      --rim: rgba(255, 255, 255, 0.12);
+    }
+    html { scroll-behavior: smooth; background: var(--canvas); color: var(--ink); }
+    body { font-family: "General Sans", system-ui, sans-serif; overflow-x: hidden; }
+    .font-display { font-family: "Clash Display", system-ui, sans-serif; }
+    .font-mobile { font-family: "Cabinet Grotesk", system-ui, sans-serif; }
+    .font-mono-tech { font-family: "Fragment Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .surface-glass {
+      background: rgba(16, 20, 31, 0.72);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      box-shadow: inset 0 1px 0 0 var(--rim), 0 18px 42px -12px rgba(0, 0, 0, 0.45);
+    }
+    .surface-rim {
+      box-shadow: inset 0 1px 0 0 var(--rim), 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+    }
+    .film-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    }
+    .odometer-pop { animation: odoPop 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes odoPop {
+      0% { transform: translateY(60%) scale(0.85); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-[#0b0d14] text-[#f6f4ef] antialiased">
+  <!-- ACT I: LIVE WEBGL2 FBM SPECULAR HERO -->
+  <section id="hero" class="relative min-h-screen w-full overflow-hidden flex flex-col justify-between px-6 py-7 md:px-14 md:py-10 border-b border-white/10">
+    <canvas id="shaderCanvas" class="absolute inset-0 h-full w-full pointer-events-none"></canvas>
+    <div class="film-grain absolute inset-0 pointer-events-none"></div>
+
+    <header class="relative z-10 flex items-center justify-between gap-4">
+      <div class="surface-glass inline-flex items-center gap-2.5 rounded-full border border-white/10 px-4 py-1.5">
+        <span class="h-2 w-2 rounded-full bg-[#e59a4b]"></span>
+        <span class="font-mono-tech text-[11px] uppercase tracking-[0.18em]">DESIGN MOTION ATLAS v7.0 · MCP</span>
+      </div>
+      <nav class="hidden sm:flex items-center gap-2 surface-glass rounded-full border border-white/10 px-2 py-1.5 text-xs">
+        <a href="#cinema" class="px-3.5 py-1.5 rounded-full hover:bg-white/10 transition-colors">Scroll-Video</a>
+        <a href="#mobile-lab" class="px-3.5 py-1.5 rounded-full hover:bg-white/10 transition-colors">Mobile Lab</a>
+        <a href="#mcp-hub" class="px-3.5 py-1.5 rounded-full hover:bg-white/10 transition-colors">MCP Ecosystem</a>
+      </nav>
+    </header>
+
+    <div class="relative z-10 max-w-5xl my-auto py-16">
+      <h1 class="font-display text-5xl sm:text-7xl lg:text-[6.5rem] font-semibold leading-[0.92] tracking-[-0.04em]">
+        Interfaces sculpted from light and physics.
+      </h1>
+      <p class="mt-6 max-w-[54ch] text-base sm:text-xl leading-relaxed text-white/75">
+        Move your cursor to warp the realtime WebGL2 FBM lighting field, scroll down to scrub the frame-locked cinema stage, and test the tactile mobile app sandbox below.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-5">
+        <a href="#cinema" class="surface-rim inline-flex min-h-[52px] items-center gap-3 rounded-full bg-[#e59a4b] px-7 py-3.5 text-sm font-semibold text-[#0b0d14] hover:opacity-95 active:scale-95 transition-transform">
+          <span>Scroll Cinema Stage</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a href="#mobile-lab" class="surface-glass inline-flex min-h-[52px] items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10 active:scale-95 transition-transform">
+          <span>Test Tactile Mobile App</span>
+        </a>
+      </div>
+    </div>
+
+    <footer class="relative z-10 flex items-center justify-between border-t border-white/10 pt-5 text-[11px] font-mono-tech uppercase tracking-[0.16em] text-white/55">
+      <span>WEBGL2 DOMAIN-WARPED FBM</span>
+      <span>60 FPS · ZERO GENERIC SLOP</span>
+    </footer>
+  </section>
+
+  <!-- ACT II: SCROLL-AS-VIDEO FRAME SCRUBBER STAGE -->
+  <section id="cinema" class="relative h-[260vh] border-b border-white/10">
+    <div class="sticky top-0 h-screen w-full overflow-hidden bg-[#0b0d14]">
+      <canvas id="cinemaCanvas" class="absolute inset-0 h-full w-full"></canvas>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0b0d14] via-transparent to-[#0b0d14]/60 pointer-events-none"></div>
+      <div class="film-grain absolute inset-0 pointer-events-none"></div>
+
+      <div class="relative z-10 flex items-center justify-between px-6 py-7 md:px-14">
+        <span id="beatEyebrow" class="surface-glass rounded-full border border-white/15 px-4 py-1.5 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#e59a4b]">
+          CHAPTER 01 · FRAME ENGINE
+        </span>
+        <span id="frameReadout" class="font-mono-tech text-xs uppercase tracking-[0.16em] text-white/60">
+          FRAME 001 / 120
+        </span>
+      </div>
+
+      <div class="relative z-10 flex h-[calc(100%-8.5rem)] flex-col justify-end px-6 pb-14 md:px-14 max-w-4xl">
+        <h2 id="beatTitle" class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[0.94] tracking-[-0.03em]">
+          Scroll drives every single frame.
+        </h2>
+        <p id="beatCaption" class="mt-4 max-w-[54ch] text-base sm:text-lg text-white/75 leading-relaxed">
+          Slice any video via ffmpeg into WebP frames (or generate code-drawn cinema via video-shotcraft & capsule-cinema) and scrub at 60fps without Safari video lag.
+        </p>
+      </div>
+
+      <div class="absolute bottom-0 left-0 right-0 z-20 h-[3px] bg-white/10">
+        <div id="cinemaProgress" class="h-full bg-[#e59a4b] origin-left" style="transform: scaleX(0)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT III: ZOMATO / APPLE-GRADE TACTILE MOBILE SANDBOX -->
+  <section id="mobile-lab" class="relative px-6 py-24 md:px-14 bg-[#0d1019] border-b border-white/10">
+    <div class="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 space-y-6">
+        <span class="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#e59a4b]">TACTILE MOBILE CRAFT</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-semibold leading-[0.96] tracking-[-0.03em]">
+          Real consumer app polish, never wireframes.
+        </h2>
+        <p class="text-white/75 leading-relaxed">
+          Try the live interactive phone simulator: filter categories, tap <strong>Add +</strong> for odometer spring physics, tap a dish card for a smooth shared-element modal reveal, and switch tabs on the liquid spring dock.
+        </p>
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="surface-rim rounded-2xl border border-white/10 bg-[#141824] p-4">
+            <span class="font-mono-tech text-[11px] uppercase text-white/50">Touch Targets</span>
+            <p class="mt-1 font-display text-xl font-semibold">44px+ Strict</p>
+          </div>
+          <div class="surface-rim rounded-2xl border border-white/10 bg-[#141824] p-4">
+            <span class="font-mono-tech text-[11px] uppercase text-white/50">Physics</span>
+            <p class="mt-1 font-display text-xl font-semibold">60fps Transform</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Phone Frame -->
+      <div class="lg:col-span-7 flex justify-center">
+        <div class="relative w-full max-w-[390px] rounded-[2.6rem] border-[6px] border-white/15 bg-[#f7f7f5] text-[#171923] shadow-2xl overflow-hidden">
+          <!-- Sticky Mobile Header -->
+          <div class="sticky top-0 z-20 bg-[#f7f7f5]/90 backdrop-blur-md border-b border-black/10 px-5 pt-5 pb-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="block font-mono-tech text-[10px] uppercase tracking-wider text-black/45">Delivering now</span>
+                <h3 class="font-mobile text-lg font-extrabold tracking-tight">Indiranagar, 100ft Rd</h3>
+              </div>
+              <span class="rounded-full bg-indigo-600/10 px-3 py-1 font-mono-tech text-xs font-bold text-[#3b4cca]">18 MIN</span>
+            </div>
+            <div id="catBar" class="mt-3 flex gap-2 overflow-x-auto pb-1">
+              <button type="button" data-cat="All" class="cat-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-[#171923] text-white active:scale-95 transition-transform">All</button>
+              <button type="button" data-cat="Signature" class="cat-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-white border border-black/10 text-black/70 active:scale-95 transition-transform">Signature</button>
+              <button type="button" data-cat="Bowls" class="cat-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-white border border-black/10 text-black/70 active:scale-95 transition-transform">Bowls</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Status Island -->
+          <div class="px-5 pt-3">
+            <div class="flex items-center justify-between rounded-full bg-[#171923] text-white px-4 py-2 text-xs shadow-md">
+              <span class="flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Wood-fired oven live · 1.4 km away</span>
+              </span>
+              <span class="font-mono-tech text-[10px] text-white/60">LIVE</span>
+            </div>
+          </div>
+
+          <!-- Dish Feed -->
+          <div id="dishList" class="p-5 space-y-4 pb-28 max-h-[470px] overflow-y-auto"></div>
+
+          <!-- Floating Checkout Dock -->
+          <div id="cartDock" class="hidden absolute bottom-[76px] left-4 right-4 z-30">
+            <button id="checkoutBtn" type="button" class="w-full rounded-2xl bg-[#3b4cca] text-white px-5 py-3 flex items-center justify-between shadow-xl active:scale-[0.98] transition-transform">
+              <div class="text-left">
+                <span id="cartCountLabel" class="block font-mono-tech text-[10px] uppercase tracking-wider opacity-85">1 ITEM</span>
+                <span id="cartTotalLabel" class="block text-sm font-bold font-mono-tech">₹540</span>
+              </div>
+              <span class="text-xs font-semibold">Checkout →</span>
+            </button>
+          </div>
+
+          <!-- Liquid Spring Tab Bar -->
+          <div class="absolute bottom-3 left-4 right-4 z-20">
+            <div class="relative flex items-center rounded-full bg-white/95 backdrop-blur-md border border-black/10 p-1 shadow-lg">
+              <div id="tabPill" class="absolute top-1 bottom-1 left-1 w-[calc(33.33%-4px)] rounded-full bg-[#171923] transition-transform duration-300" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);"></div>
+              <button type="button" data-tab="0" class="tab-btn relative z-10 flex-1 py-2 text-xs font-semibold text-white">Explore</button>
+              <button type="button" data-tab="1" class="tab-btn relative z-10 flex-1 py-2 text-xs font-semibold text-black/60">Reorder</button>
+              <button type="button" data-tab="2" class="tab-btn relative z-10 flex-1 py-2 text-xs font-semibold text-black/60">Saved</button>
+            </div>
+          </div>
+
+          <!-- Shared-Element Detail Modal -->
+          <div id="dishModal" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-sm flex items-end p-3">
+            <div class="w-full rounded-3xl bg-white p-5 shadow-2xl space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span id="modalTag" class="font-mono-tech text-[10px] uppercase tracking-wider text-[#3b4cca] font-bold"></span>
+                  <h4 id="modalTitle" class="font-mobile text-xl font-extrabold mt-0.5"></h4>
+                </div>
+                <button id="closeModalBtn" type="button" class="h-8 w-8 rounded-full bg-black/5 text-sm font-bold">✕</button>
+              </div>
+              <p id="modalDesc" class="text-xs text-black/65 leading-relaxed"></p>
+              <button id="modalConfirmBtn" type="button" class="w-full min-h-[46px] rounded-2xl bg-[#3b4cca] text-white text-sm font-semibold active:scale-95 transition-transform">Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT IV: FEDERATED MCP & VIDEO PIPELINE HUB -->
+  <section id="mcp-hub" class="px-6 py-24 md:px-14">
+    <div class="mx-auto max-w-6xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#e59a4b]">FEDERATED MCP ECOSYSTEM</span>
+          <h2 class="mt-2 font-display text-4xl sm:text-5xl font-semibold tracking-[-0.03em]">One MCP. Every Craft Engine.</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="ecoFilters">
+          <button type="button" data-filter="all" class="eco-btn rounded-full bg-[#e59a4b] text-[#0b0d14] px-4 py-1.5 text-xs font-semibold">All</button>
+          <button type="button" data-filter="video" class="eco-btn rounded-full bg-white/10 text-white px-4 py-1.5 text-xs font-semibold">Video & Cinema</button>
+          <button type="button" data-filter="ui" class="eco-btn rounded-full bg-white/10 text-white px-4 py-1.5 text-xs font-semibold">UI & Taste MCPs</button>
+        </div>
+      </div>
+      <div id="ecoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <script>
+    /* 1. WEBGL2 FBM SPECULAR HERO */
+    (function initShader() {
+      const canvas = document.getElementById("shaderCanvas");
+      const gl = canvas.getContext("webgl2", { alpha: false, powerPreference: "high-performance" });
+      if (!gl) return;
+      const vsSrc = `#version 300 es
+        in vec2 a_pos; out vec2 v_uv;
+        void main(){ v_uv = a_pos * 0.5 + 0.5; gl_Position = vec4(a_pos,0.0,1.0); }`;
+      const fsSrc = `#version 300 es
+        precision highp float; in vec2 v_uv; out vec4 outColor;
+        uniform float u_time; uniform vec2 u_ptr; uniform vec2 u_res;
+        float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+        float noise(vec2 p){
+          vec2 i=floor(p), f=fract(p), u=f*f*(3.0-2.0*f);
+          return mix(mix(hash(i),hash(i+vec2(1,0)),u.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x), u.y);
+        }
+        float fbm(vec2 p){
+          float v=0.0, a=0.52; mat2 r=mat2(0.8,0.6,-0.6,0.8);
+          for(int i=0;i<5;i++){ v+=a*noise(p); p=r*p*2.02; a*=0.5; }
+          return v;
+        }
+        void main(){
+          vec2 asp = vec2(u_res.x/max(u_res.y,1.0), 1.0);
+          vec2 p = (v_uv - 0.5) * asp, m = (u_ptr - 0.5) * asp;
+          float t = u_time * 0.16;
+          vec2 q = vec2(fbm(p*1.65+vec2(t,-t*0.7)), fbm(p*1.65+vec2(3.4,1.9-t*0.5)));
+          vec2 r = vec2(fbm(p*2.1+1.8*q+vec2(1.7,9.2)+t*0.45), fbm(p*2.1+1.8*q+vec2(8.3,2.8)-t*0.35));
+          float field = fbm(p*1.8+1.5*r);
+          float halo = exp(-length(p-m)*2.4);
+          float spec = pow(clamp(field*1.15+halo*0.45,0.0,1.0),3.2);
+          vec3 col = mix(vec3(0.035,0.042,0.068), vec3(0.095,0.145,0.235), smoothstep(0.18,0.82,field));
+          col = mix(col, vec3(0.32,0.68,0.84), smoothstep(0.55,0.95,q.x)*0.28);
+          col += vec3(0.86,0.58,0.26) * (spec*0.42 + halo*0.18);
+          col *= mix(0.45,1.0, smoothstep(1.25,0.25,length(p)));
+          outColor = vec4(clamp(col,0.0,1.0), 1.0);
+        }`;
+      const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+      gl.linkProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+      const pos = gl.getAttribLocation(prog, "a_pos");
+      const uTime = gl.getUniformLocation(prog, "u_time");
+      const uPtr = gl.getUniformLocation(prog, "u_ptr");
+      const uRes = gl.getUniformLocation(prog, "u_res");
+      const target = { x: 0.6, y: 0.45 }, curr = { x: 0.6, y: 0.45 };
+      document.getElementById("hero").addEventListener("pointermove", (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        target.x = (e.clientX - rect.left) / Math.max(rect.width, 1);
+        target.y = 1 - (e.clientY - rect.top) / Math.max(rect.height, 1);
+      });
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+        canvas.height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      };
+      resize(); window.addEventListener("resize", resize);
+      const t0 = performance.now();
+      const loop = (now) => {
+        curr.x += (target.x - curr.x) * 0.06;
+        curr.y += (target.y - curr.y) * 0.06;
+        gl.useProgram(prog);
+        gl.enableVertexAttribArray(pos);
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+        gl.uniform1f(uTime, (now - t0) * 0.001);
+        gl.uniform2f(uPtr, curr.x, curr.y);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    })();
+
+    /* 2. SCROLL-SCRUBBED CANVAS CINEMA STAGE */
+    (function initCinema() {
+      const section = document.getElementById("cinema");
+      const canvas = document.getElementById("cinemaCanvas");
+      const ctx = canvas.getContext("2d");
+      const readout = document.getElementById("frameReadout");
+      const progressEl = document.getElementById("cinemaProgress");
+      const beatEyebrow = document.getElementById("beatEyebrow");
+      const beatTitle = document.getElementById("beatTitle");
+      const beatCaption = document.getElementById("beatCaption");
+      const beats = [
+        { max: 0.34, eyebrow: "CHAPTER 01 · FRAME ENGINE", title: "Scroll drives every single frame.", caption: "Slice any video into WebP frames via scripts/video-to-frames.mjs and scrub on high-DPI canvas at 60fps." },
+        { max: 0.68, eyebrow: "CHAPTER 02 · ZERO-KEY CINEMA", title: "Works even without native video gen.", caption: "Combine JuneYaooo/rea-video, JuneYaooo/capsule-cinema, and Vincentwei1021/video-shotcraft inside Antigravity or Cursor." },
+        { max: 1.01, eyebrow: "CHAPTER 03 · DEPLOY READY", title: "Zero slop. 100% compositor smooth.", caption: "Verified by 15 automated anti-slop rules and real Fontshare typography tokens." }
+      ];
+      const draw = (p) => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+        const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * (0.5 + Math.sin(p * Math.PI * 2) * 0.16);
+        const cy = h * (0.48 + Math.cos(p * Math.PI * 1.5) * 0.08);
+        const rad = Math.min(w, h) * (0.20 + p * 0.26);
+        const g = ctx.createRadialGradient(cx, cy, rad * 0.08, cx, cy, w * 0.85);
+        g.addColorStop(0, "rgba(229,154,75,0.42)");
+        g.addColorStop(0.4, "rgba(24,36,64,0.65)");
+        g.addColorStop(1, "#0b0d14");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate(p * Math.PI * 1.6);
+        for (let i = 0; i < 5; i++) {
+          const r = rad * (0.55 + i * 0.26);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, r, r * (0.38 + p * 0.25), i * 0.45, 0, Math.PI * 2);
+          ctx.strokeStyle = i === 0 ? "rgba(229,154,75,0.75)" : "rgba(255,255,255,0.14)";
+          ctx.lineWidth = (i === 0 ? 2.2 : 1) * dpr;
+          ctx.stroke();
+        }
+        ctx.restore();
+        const frame = Math.min(120, Math.max(1, Math.round(p * 119) + 1));
+        readout.textContent = `FRAME ${String(frame).padStart(3, "0")} / 120`;
+        progressEl.style.transform = `scaleX(${p})`;
+        const b = beats.find((x) => p <= x.max) || beats[2];
+        beatEyebrow.textContent = b.eyebrow;
+        beatTitle.textContent = b.title;
+        beatCaption.textContent = b.caption;
+      };
+      const onScroll = () => {
+        const rect = section.getBoundingClientRect();
+        const total = Math.max(1, section.offsetHeight - window.innerHeight);
+        const p = Math.min(1, Math.max(0, -rect.top / total));
+        draw(p);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      draw(0);
+    })();
+
+    /* 3. TACTILE MOBILE APP SANDBOX */
+    (function initMobile() {
+      const dishes = [
+        { id: "pizza", cat: "Signature", name: "Truffle Wood-Fired Sourdough", price: 540, rating: "4.9", eta: "18m", tag: "Bestseller", desc: "72-hour fermented sourdough crust, charred wild mushrooms, aged parmesan, and truffle oil.", grad: "from-[#3b2114] via-[#7c3e1d] to-[#1a1310]" },
+        { id: "bowl", cat: "Bowls", name: "Heirloom Burrata & Tomato Bowl", price: 420, rating: "4.8", eta: "14m", tag: "Chef Special", desc: "Creamy Pugliese burrata over blistered cherry tomatoes, basil oil, and toasted sourdough crisps.", grad: "from-[#183326] via-[#2f6b47] to-[#111c17]" }
+      ];
+      let activeCat = "All";
+      const cart = { pizza: 0, bowl: 0 };
+      const dishList = document.getElementById("dishList");
+      const cartDock = document.getElementById("cartDock");
+      const cartCountLabel = document.getElementById("cartCountLabel");
+      const cartTotalLabel = document.getElementById("cartTotalLabel");
+      const modal = document.getElementById("dishModal");
+
+      const render = () => {
+        const list = activeCat === "All" ? dishes : dishes.filter((d) => d.cat === activeCat);
+        dishList.innerHTML = list.map((d) => {
+          const q = cart[d.id] || 0;
+          return `
+            <article class="overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm">
+              <div data-open="${d.id}" class="cursor-pointer relative h-32 w-full bg-gradient-to-br ${d.grad} p-3 flex flex-col justify-between text-white">
+                <span class="self-start rounded-full bg-black/40 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-semibold">${d.tag}</span>
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-emerald-600 px-2 py-0.5 font-mono-tech text-[11px] font-bold">★ ${d.rating}</span>
+                  <span class="rounded-full bg-black/45 px-2 py-0.5 font-mono-tech text-[10px]">${d.eta}</span>
+                </div>
+              </div>
+              <div class="p-4">
+                <h4 data-open="${d.id}" class="cursor-pointer font-mobile text-base font-extrabold leading-tight">${d.name}</h4>
+                <p class="mt-1 text-xs text-black/55 line-clamp-2">${d.desc}</p>
+                <div class="mt-3 pt-3 border-t border-black/5 flex items-center justify-between">
+                  <span class="font-mono-tech text-sm font-bold">₹${d.price}</span>
+                  ${q === 0
+                    ? `<button type="button" data-add="${d.id}" class="min-h-[40px] min-w-[96px] rounded-xl border border-[#3b4cca]/35 bg-[#3b4cca]/5 text-[#3b4cca] text-xs font-bold active:scale-95 transition-transform">Add +</button>`
+                    : `<div class="min-h-[40px] min-w-[96px] inline-flex items-center justify-between rounded-xl bg-[#3b4cca] text-white px-2">
+                        <button type="button" data-sub="${d.id}" class="px-2 text-base font-bold active:scale-90">−</button>
+                        <span class="odometer-pop font-mono-tech text-xs font-bold">${q}</span>
+                        <button type="button" data-add="${d.id}" class="px-2 text-base font-bold active:scale-90">+</button>
+                      </div>`}
+                </div>
+              </div>
+            </article>`;
+        }).join("");
+
+        const totalQty = Object.values(cart).reduce((a, b) => a + b, 0);
+        const totalAmt = dishes.reduce((s, d) => s + (cart[d.id] || 0) * d.price, 0);
+        cartDock.classList.toggle("hidden", totalQty === 0);
+        cartCountLabel.textContent = `${totalQty} ${totalQty === 1 ? "ITEM" : "ITEMS"} IN BAG`;
+        cartTotalLabel.textContent = `₹${totalAmt.toLocaleString("en-IN")}`;
+      };
+
+      dishList.addEventListener("click", (e) => {
+        const addId = e.target.closest("[data-add]")?.dataset.add;
+        const subId = e.target.closest("[data-sub]")?.dataset.sub;
+        const openId = e.target.closest("[data-open]")?.dataset.open;
+        if (addId) { cart[addId] = (cart[addId] || 0) + 1; render(); return; }
+        if (subId) { cart[subId] = Math.max(0, (cart[subId] || 0) - 1); render(); return; }
+        if (openId) {
+          const item = dishes.find((d) => d.id === openId);
+          if (!item) return;
+          document.getElementById("modalTag").textContent = `${item.tag} · ₹${item.price}`;
+          document.getElementById("modalTitle").textContent = item.name;
+          document.getElementById("modalDesc").textContent = item.desc;
+          modal.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
+      document.getElementById("modalConfirmBtn").addEventListener("click", () => modal.classList.add("hidden"));
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        document.getElementById("modalTag").textContent = "ORDER READY";
+        document.getElementById("modalTitle").textContent = "Checkout Triggered";
+        document.getElementById("modalDesc").textContent = "In production this opens your payment bottom sheet with live rider telemetry.";
+        modal.classList.remove("hidden");
+      });
+
+      document.getElementById("catBar").addEventListener("click", (e) => {
+        const btn = e.target.closest(".cat-btn");
+        if (!btn) return;
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll(".cat-btn").forEach((b) => {
+          const on = b.dataset.cat === activeCat;
+          b.className = `cat-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold active:scale-95 transition-transform ${on ? "bg-[#171923] text-white" : "bg-white border border-black/10 text-black/70"}`;
+        });
+        render();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.tab);
+          document.getElementById("tabPill").style.transform = `translateX(${idx * 100}%)`;
+          document.querySelectorAll(".tab-btn").forEach((b, i) => {
+            b.className = `tab-btn relative z-10 flex-1 py-2 text-xs font-semibold ${i === idx ? "text-white" : "text-black/60"}`;
+          });
+        });
+      });
+      render();
+    })();
+
+    /* 4. FEDERATED MCP ECOSYSTEM EXPLORER */
+    (function initEco() {
+      const items = [
+        { name: "JuneYaooo/rea-video", group: "video", role: "Shot-by-shot video frame & lighting reverse engineering." },
+        { name: "JuneYaooo/capsule-cinema", group: "video", role: "Turns reference videos into reusable production recipes." },
+        { name: "Vincentwei1021/video-shotcraft", group: "video", role: "Zero-key code-drawn Remotion product cinema (152 recipes)." },
+        { name: "Leonxlnx/taste-skill", group: "ui", role: "Anti-slop frontend design taste rules & visual QA." },
+        { name: "21st.dev + shadcn MCP", group: "ui", role: "Pull modern interactive primitives and restyle to OKLCH." },
+        { name: "skills.sh + React Bits", group: "ui", role: "Portable SKILL.md ecosystem & kinetic motion blocks." }
+      ];
+      const grid = document.getElementById("ecoGrid");
+      const renderEco = (filter) => {
+        const visible = filter === "all" ? items : items.filter((i) => i.group === filter);
+        grid.innerHTML = visible.map((i) => `
+          <div class="surface-rim rounded-2xl border border-white/10 bg-[#141824] p-6">
+            <span class="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#e59a4b]">${i.group === "video" ? "CINEMA PIPELINE" : "UI & TASTE"}</span>
+            <h3 class="mt-2 font-display text-xl font-semibold">${i.name}</h3>
+            <p class="mt-2 text-sm text-white/70 leading-relaxed">${i.role}</p>
+          </div>
+        `).join("");
+      };
+      document.getElementById("ecoFilters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".eco-btn");
+        if (!btn) return;
+        const f = btn.dataset.filter;
+        document.querySelectorAll(".eco-btn").forEach((b) => {
+          const on = b.dataset.filter === f;
+          b.className = `eco-btn rounded-full px-4 py-1.5 text-xs font-semibold ${on ? "bg-[#e59a4b] text-[#0b0d14]" : "bg-white/10 text-white"}`;
+        });
+        renderEco(f);
+      });
+      renderEco("all");
+    })();
+  </script>
+</body>
+</html>

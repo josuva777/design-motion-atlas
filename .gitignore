@@ -8,3 +8,5 @@ motion-specs/extracted-frames/
 *.log
 .env
 .env.*
+.skills-cache/
+.qa-screenshots/

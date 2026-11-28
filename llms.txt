@@ -1,11 +1,17 @@
-# Design Motion Atlas v5.0 (josuva777/design-motion-atlas)
-> Omni-Domain Anti-Slop Design System, Awwwards Motion Engine, Tactile Mobile Library, Programmatic Lyric/Reel Video Studio, and AG-UI/A2UI Agentic Workspace.
-## Instant Autonomous Install Commands (Top Priority)
+# Design Motion Atlas v8.0 — Code-Mode MCP & Executable SDK (josuva777/design-motion-atlas)
+> Dual-Mode Repository & 3-Tool Code-Mode MCP (<1,000 tokens schema) wrapping 28 verified UI, design-taste, Context7 live docs, video-cinema (rea-video, capsule-cinema, video-shotcraft), ffmpeg frame-slicing, and Playwright Visual QA modules.
+
+## Quickstart (Code-Mode MCP + Full Test Suite)
 ```bash
-npx shadcn@latest add josuva777/design-motion-atlas/all -y
-npm run init:project -- --name "MyProject" --archetype 11-kinetic-lyric-reel-studio
+npm test         # Runs 15 anti-slop tests + 12-archetype/23-block sync + Code-Mode MCP JSON-RPC + real ffmpeg WebP slicing + zero-fake media checks
+npm run mcp      # Starts 3-tool Code-Mode MCP server (discover_sdk, run_sdk, audit_and_verify)
 ```
-## Domain Capabilities & Working Samples
-- **01-10 Web, Mobile & Telemetry**: See `samples/awwwards-flagship-launch/SpatialFlagshipSample.tsx`, `samples/zomato-quick-commerce/ZomatoFoodFlowSample.tsx`, `samples/fintech-ledger-workspace/LedgerReconciliationSample.tsx`, and `samples/art-atelier-exhibition/AtelierArchiveSample.tsx`.
-- **11 Reels, Shorts & Song Lyric Videos**: See `blocks/video-studio/KineticLyricReelComposition.tsx`, `blocks/video-studio/OpusClipCaptionStage.tsx`, and `samples/lyric-reel-studio/ViralLyricReelSample.tsx`.
-- **12 Multi-Agent AG-UI & Google A2UI Surfaces**: See `blocks/agentic-ui/A2UISurfaceRenderer.tsx` and `samples/agentic-command-center/AgenticWorkspaceSample.tsx`.
+
+## Executable Code-Mode SDK (`sdk/`)
+- `sdk/context7.mjs`: Real Upstash Context7 live docs lookup (`context7.searchLibrary`, `context7.fetchLibraryDocs`).
+- `sdk/registries.mjs`: Live local + remote shadcn/MagicUI/ReactBits/MotionPrimitives fetcher & installer.
+- `sdk/skills.mjs`: Local skill reader + live GitHub/skills.sh installer (`emilkowalski/skills`, `Leonxlnx/taste-skill`, `JuneYaooo/rea-video`, `JuneYaooo/capsule-cinema`, `Vincentwei1021/video-shotcraft`).
+- `sdk/media.mjs`: Strict zero-fake Fal.ai (`FAL_KEY`) / Replicate (`REPLICATE_API_TOKEN`) media generator (refuses to fake SVGs).
+- `sdk/frames.mjs`: Real `ffmpeg` / `ffprobe` video-to-WebP frame sequence slicer for `blocks/scroll-video/ScrollVideoScrubber.tsx`.
+- `sdk/visual-qa.mjs`: Real headless Playwright verifier (`1440x900` + `360x800` screenshots, `document.fonts` check, broken `<img>` check, overflow check, console errors).
+- `sdk/archetypes.mjs`: OKLCH tokens + `DESIGN.md` + `ui-spec.yaml` + `src/styles/globals.css`.

@@ -1,30 +1,44 @@
-/* src/styles/globals.css — Tailwind v4 Anti-Slop Compiler Lock + 10 Archetype Themes (v3.0) */
+/* src/styles/globals.css — Tailwind v4 Visual Craft, Depth & Anti-Slop Engine (v6.0) */
+/* Real Commercial-Free Foundry Imports (Fontshare + Google Fonts) so display & mono fonts never fall back to system Arial */
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=clash-grotesk@500,600,700&f[]=general-sans@400,500,600&f[]=satoshi@400,500,700&f[]=cabinet-grotesk@500,700,800&f[]=switzer@400,500,600&f[]=zodiak@400,600,700&f[]=sentient@400,600&f[]=panchang@600,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Fragment+Mono:ital@0;1&family=Martian+Mono:wght@400;500;600&family=Young+Serif&display=swap");
 @import "tailwindcss";
 
 @theme {
-  /* 1. COMPILER LOCK: Wipe all default Tailwind colors so default unapproved utility classes fail to compile */
+  /* 1. COMPILER LOCK: Wipe default Tailwind palette so unapproved generic utilities fail to compile */
   --color-*: initial;
 
-  /* 2. SEMANTIC COLOR ROLES */
+  /* 2. SEMANTIC COLOR & DEPTH ROLES */
   --color-surface-canvas: var(--archetype-canvas);
   --color-surface-elevated: var(--archetype-elevated);
+  --color-surface-floating: var(--archetype-floating);
+  --color-surface-glass: var(--archetype-glass);
   --color-ink-primary: var(--archetype-ink-primary);
   --color-ink-secondary: var(--archetype-ink-secondary);
   --color-ink-muted: var(--archetype-ink-muted);
   --color-accent-primary: var(--archetype-accent-primary);
   --color-accent-secondary: var(--archetype-accent-secondary);
+  --color-accent-soft: var(--archetype-accent-soft);
   --color-border-hairline: var(--archetype-border-hairline);
+  --color-scrim-dark: oklch(0.08 0.01 260 / 0.72);
+  --color-scrim-light: oklch(0.99 0.002 260 / 0.78);
 
   --color-status-success: oklch(0.72 0.17 152);
   --color-status-warning: oklch(0.78 0.16 75);
   --color-status-danger: oklch(0.64 0.21 25);
 
-  /* 3. SEMANTIC TYPOGRAPHY ROLES (100% Free Commercial Foundries: Fontshare / UNCUT.wtf / Velvetyne) */
+  /* 3. CALIBRATED MULTI-LAYER ELEVATION & LIGHTING TOKENS */
+  --shadow-card: 0 1px 2px oklch(0.10 0.01 260 / 0.06), 0 8px 24px -6px oklch(0.10 0.01 260 / 0.08);
+  --shadow-elevated: 0 2px 6px oklch(0.10 0.01 260 / 0.10), 0 18px 42px -12px oklch(0.10 0.01 260 / 0.18);
+  --shadow-floating: 0 4px 12px oklch(0.06 0.01 260 / 0.18), 0 24px 60px -14px oklch(0.06 0.01 260 / 0.34);
+  --shadow-rim: inset 0 1px 0 0 var(--archetype-rim);
+
+  /* 4. SEMANTIC TYPOGRAPHY ROLES (100% Free Commercial Foundries) */
   --font-display: var(--archetype-font-display);
   --font-sans: var(--archetype-font-sans);
   --font-mono: var(--archetype-font-mono);
 
-  /* 4. MOTION PHYSICS & EASING TOKENS */
+  /* 5. MOTION PHYSICS & EASING TOKENS */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-in-out-curtain: cubic-bezier(0.76, 0, 0.24, 1);
@@ -41,88 +55,112 @@
 [data-archetype="01-b2b-fintech-precision"] {
   --archetype-canvas: oklch(0.985 0.003 250);
   --archetype-elevated: oklch(1 0 0);
+  --archetype-floating: oklch(1 0 0);
+  --archetype-glass: oklch(0.99 0.003 250 / 0.78);
   --archetype-ink-primary: oklch(0.14 0.015 255);
   --archetype-ink-secondary: oklch(0.30 0.015 255);
   --archetype-ink-muted: oklch(0.48 0.012 255);
   --archetype-accent-primary: oklch(0.46 0.18 250);
   --archetype-accent-secondary: oklch(0.22 0.03 255);
+  --archetype-accent-soft: oklch(0.46 0.18 250 / 0.12);
   --archetype-border-hairline: oklch(0.89 0.006 250);
+  --archetype-rim: oklch(1 0 0 / 0.85);
   --archetype-font-display: "Clash Grotesk", sans-serif;
   --archetype-font-sans: "Satoshi", sans-serif;
-  --archetype-font-mono: "Commit Mono", monospace;
+  --archetype-font-mono: "Fragment Mono", monospace;
 }
 
-/* 02: Art & Editorial Atelier (Museum Chalk Alabaster, Carbon Litho Ink & International Klein Cobalt — Zero Cream/Terracotta) */
+/* 02: Art & Editorial Atelier */
 [data-archetype="02-art-editorial-atelier"] {
   --archetype-canvas: oklch(0.985 0.002 240);
   --archetype-elevated: oklch(0.955 0.004 240);
+  --archetype-floating: oklch(0.995 0.002 240);
+  --archetype-glass: oklch(0.985 0.002 240 / 0.80);
   --archetype-ink-primary: oklch(0.12 0.005 240);
   --archetype-ink-secondary: oklch(0.26 0.008 240);
   --archetype-ink-muted: oklch(0.45 0.01 240);
   --archetype-accent-primary: oklch(0.42 0.23 262);
   --archetype-accent-secondary: oklch(0.18 0.01 240);
+  --archetype-accent-soft: oklch(0.42 0.23 262 / 0.11);
   --archetype-border-hairline: oklch(0.86 0.005 240);
+  --archetype-rim: oklch(1 0 0 / 0.75);
   --archetype-font-display: "Zodiak", serif;
   --archetype-font-sans: "Cabinet Grotesk", sans-serif;
-  --archetype-font-mono: "Necto Mono", monospace;
+  --archetype-font-mono: "Fragment Mono", monospace;
 }
 
-/* 03: Spatial WebGL Flagship */
+/* 03: Spatial WebGL Flagship (Awwwards / HorizonX Dark Craft) */
 [data-archetype="03-spatial-webgl-flagship"] {
   --archetype-canvas: oklch(0.10 0.01 265);
   --archetype-elevated: oklch(0.15 0.014 265);
+  --archetype-floating: oklch(0.19 0.016 265);
+  --archetype-glass: oklch(0.14 0.014 265 / 0.68);
   --archetype-ink-primary: oklch(0.96 0.005 90);
   --archetype-ink-secondary: oklch(0.78 0.008 90);
   --archetype-ink-muted: oklch(0.62 0.01 265);
   --archetype-accent-primary: oklch(0.74 0.17 55);
   --archetype-accent-secondary: oklch(0.68 0.14 210);
+  --archetype-accent-soft: oklch(0.74 0.17 55 / 0.16);
   --archetype-border-hairline: oklch(0.23 0.015 265);
+  --archetype-rim: oklch(1 0 0 / 0.10);
   --archetype-font-display: "Clash Display", sans-serif;
   --archetype-font-sans: "General Sans", sans-serif;
   --archetype-font-mono: "Fragment Mono", monospace;
 }
 
-/* 04: Tactile Consumer App */
+/* 04: Tactile Consumer App (Zomato / Swiggy / Airbnb Grade) */
 [data-archetype="04-tactile-consumer-app"] {
   --archetype-canvas: oklch(0.975 0.004 100);
   --archetype-elevated: oklch(1 0 0);
+  --archetype-floating: oklch(1 0 0);
+  --archetype-glass: oklch(0.985 0.003 100 / 0.84);
   --archetype-ink-primary: oklch(0.16 0.01 260);
   --archetype-ink-secondary: oklch(0.32 0.01 260);
   --archetype-ink-muted: oklch(0.50 0.01 260);
   --archetype-accent-primary: oklch(0.58 0.20 265);
   --archetype-accent-secondary: oklch(0.24 0.02 260);
+  --archetype-accent-soft: oklch(0.58 0.20 265 / 0.10);
   --archetype-border-hairline: oklch(0.90 0.005 100);
+  --archetype-rim: oklch(1 0 0 / 0.90);
   --archetype-font-display: "Cabinet Grotesk", sans-serif;
   --archetype-font-sans: "Switzer", sans-serif;
-  --archetype-font-mono: "Commit Mono", monospace;
+  --archetype-font-mono: "Fragment Mono", monospace;
 }
 
 /* 05: Luxury Commerce Editorial */
 [data-archetype="05-luxury-commerce-editorial"] {
   --archetype-canvas: oklch(0.95 0.01 75);
   --archetype-elevated: oklch(0.98 0.005 75);
+  --archetype-floating: oklch(0.99 0.004 75);
+  --archetype-glass: oklch(0.96 0.008 75 / 0.82);
   --archetype-ink-primary: oklch(0.14 0.01 50);
   --archetype-ink-secondary: oklch(0.28 0.01 50);
   --archetype-ink-muted: oklch(0.45 0.01 50);
   --archetype-accent-primary: oklch(0.35 0.08 45);
   --archetype-accent-secondary: oklch(0.22 0.02 50);
+  --archetype-accent-soft: oklch(0.35 0.08 45 / 0.12);
   --archetype-border-hairline: oklch(0.86 0.01 75);
+  --archetype-rim: oklch(1 0 0 / 0.72);
   --archetype-font-display: "Sentient", serif;
   --archetype-font-sans: "General Sans", sans-serif;
-  --archetype-font-mono: "Necto Mono", monospace;
+  --archetype-font-mono: "Fragment Mono", monospace;
 }
 
 /* 06: Agentic Command Workspace */
 [data-archetype="06-agentic-command-workspace"] {
   --archetype-canvas: oklch(0.12 0.01 255);
   --archetype-elevated: oklch(0.17 0.012 255);
+  --archetype-floating: oklch(0.21 0.014 255);
+  --archetype-glass: oklch(0.15 0.012 255 / 0.72);
   --archetype-ink-primary: oklch(0.95 0.005 255);
   --archetype-ink-secondary: oklch(0.78 0.008 255);
   --archetype-ink-muted: oklch(0.64 0.01 255);
   --archetype-accent-primary: oklch(0.70 0.16 195);
   --archetype-accent-secondary: oklch(0.62 0.14 250);
+  --archetype-accent-soft: oklch(0.70 0.16 195 / 0.14);
   --archetype-border-hairline: oklch(0.25 0.012 255);
-  --archetype-font-display: "Uncut Sans", sans-serif;
+  --archetype-rim: oklch(1 0 0 / 0.09);
+  --archetype-font-display: "Clash Grotesk", sans-serif;
   --archetype-font-sans: "Satoshi", sans-serif;
   --archetype-font-mono: "Fragment Mono", monospace;
 }
@@ -131,14 +169,18 @@
 [data-archetype="07-kinetic-brutalist-experimental"] {
   --archetype-canvas: oklch(0.97 0.005 95);
   --archetype-elevated: oklch(0.12 0.005 95);
+  --archetype-floating: oklch(0.99 0.003 95);
+  --archetype-glass: oklch(0.97 0.005 95 / 0.85);
   --archetype-ink-primary: oklch(0.11 0.005 95);
   --archetype-ink-secondary: oklch(0.25 0.005 95);
   --archetype-ink-muted: oklch(0.42 0.005 95);
   --archetype-accent-primary: oklch(0.62 0.24 28);
   --archetype-accent-secondary: oklch(0.11 0.005 95);
+  --archetype-accent-soft: oklch(0.62 0.24 28 / 0.14);
   --archetype-border-hairline: oklch(0.11 0.005 95);
-  --archetype-font-display: "Outward", sans-serif;
-  --archetype-font-sans: "Uncut Sans", sans-serif;
+  --archetype-rim: oklch(1 0 0 / 0.25);
+  --archetype-font-display: "Clash Display", sans-serif;
+  --archetype-font-sans: "General Sans", sans-serif;
   --archetype-font-mono: "Martian Mono", monospace;
 }
 
@@ -146,27 +188,35 @@
 [data-archetype="08-interactive-gaming-esports"] {
   --archetype-canvas: oklch(0.09 0.015 240);
   --archetype-elevated: oklch(0.14 0.02 240);
+  --archetype-floating: oklch(0.18 0.022 240);
+  --archetype-glass: oklch(0.12 0.018 240 / 0.70);
   --archetype-ink-primary: oklch(0.96 0.01 200);
   --archetype-ink-secondary: oklch(0.76 0.015 220);
   --archetype-ink-muted: oklch(0.60 0.02 240);
   --archetype-accent-primary: oklch(0.78 0.18 145);
   --archetype-accent-secondary: oklch(0.65 0.18 200);
+  --archetype-accent-soft: oklch(0.78 0.18 145 / 0.16);
   --archetype-border-hairline: oklch(0.26 0.03 220);
+  --archetype-rim: oklch(1 0 0 / 0.10);
   --archetype-font-display: "Panchang", sans-serif;
   --archetype-font-sans: "General Sans", sans-serif;
-  --archetype-font-mono: "Steps-Mono", monospace;
+  --archetype-font-mono: "Martian Mono", monospace;
 }
 
 /* 09: Architecture & Industrial Minimal */
 [data-archetype="09-architecture-industrial-minimal"] {
   --archetype-canvas: oklch(0.94 0.01 85);
   --archetype-elevated: oklch(0.97 0.006 85);
+  --archetype-floating: oklch(0.99 0.004 85);
+  --archetype-glass: oklch(0.95 0.008 85 / 0.80);
   --archetype-ink-primary: oklch(0.18 0.01 70);
   --archetype-ink-secondary: oklch(0.32 0.01 70);
   --archetype-ink-muted: oklch(0.47 0.01 70);
   --archetype-accent-primary: oklch(0.45 0.11 150);
   --archetype-accent-secondary: oklch(0.25 0.02 70);
+  --archetype-accent-soft: oklch(0.45 0.11 150 / 0.12);
   --archetype-border-hairline: oklch(0.82 0.012 80);
+  --archetype-rim: oklch(1 0 0 / 0.70);
   --archetype-font-display: "Switzer", sans-serif;
   --archetype-font-sans: "Switzer", sans-serif;
   --archetype-font-mono: "Azeret Mono", monospace;
@@ -176,15 +226,90 @@
 [data-archetype="10-creator-media-scrollytelling"] {
   --archetype-canvas: oklch(0.13 0.008 40);
   --archetype-elevated: oklch(0.18 0.01 40);
+  --archetype-floating: oklch(0.22 0.012 40);
+  --archetype-glass: oklch(0.16 0.01 40 / 0.72);
   --archetype-ink-primary: oklch(0.94 0.008 80);
   --archetype-ink-secondary: oklch(0.78 0.01 70);
   --archetype-ink-muted: oklch(0.65 0.01 60);
   --archetype-accent-primary: oklch(0.75 0.16 70);
   --archetype-accent-secondary: oklch(0.55 0.12 40);
+  --archetype-accent-soft: oklch(0.75 0.16 70 / 0.16);
   --archetype-border-hairline: oklch(0.25 0.01 40);
+  --archetype-rim: oklch(1 0 0 / 0.09);
   --archetype-font-display: "Young Serif", serif;
   --archetype-font-sans: "Satoshi", sans-serif;
-  --archetype-font-mono: "Commit Mono", monospace;
+  --archetype-font-mono: "Fragment Mono", monospace;
+}
+
+/* 11: Kinetic Lyric & Reel Studio */
+[data-archetype="11-kinetic-lyric-reel-studio"] {
+  --archetype-canvas: oklch(0.11 0.010 270);
+  --archetype-elevated: oklch(0.16 0.015 270);
+  --archetype-floating: oklch(0.20 0.016 270);
+  --archetype-glass: oklch(0.14 0.014 270 / 0.72);
+  --archetype-ink-primary: oklch(0.98 0.005 90);
+  --archetype-ink-secondary: oklch(0.76 0.010 270);
+  --archetype-ink-muted: oklch(0.56 0.012 270);
+  --archetype-accent-primary: oklch(0.82 0.170 85);
+  --archetype-accent-secondary: oklch(0.68 0.14 210);
+  --archetype-accent-soft: oklch(0.82 0.170 85 / 0.16);
+  --archetype-border-hairline: oklch(0.25 0.015 270);
+  --archetype-rim: oklch(1 0 0 / 0.10);
+  --archetype-font-display: "Clash Display", sans-serif;
+  --archetype-font-sans: "General Sans", sans-serif;
+  --archetype-font-mono: "Fragment Mono", monospace;
+}
+
+/* 12: Autonomous Multi-Agent Canvas */
+[data-archetype="12-autonomous-multi-agent-canvas"] {
+  --archetype-canvas: oklch(0.12 0.010 260);
+  --archetype-elevated: oklch(0.17 0.012 260);
+  --archetype-floating: oklch(0.21 0.014 260);
+  --archetype-glass: oklch(0.15 0.012 260 / 0.74);
+  --archetype-ink-primary: oklch(0.96 0.005 90);
+  --archetype-ink-secondary: oklch(0.74 0.010 260);
+  --archetype-ink-muted: oklch(0.54 0.012 260);
+  --archetype-accent-primary: oklch(0.72 0.170 152);
+  --archetype-accent-secondary: oklch(0.66 0.15 215);
+  --archetype-accent-soft: oklch(0.72 0.170 152 / 0.14);
+  --archetype-border-hairline: oklch(0.24 0.012 260);
+  --archetype-rim: oklch(1 0 0 / 0.09);
+  --archetype-font-display: "Clash Grotesk", sans-serif;
+  --archetype-font-sans: "Satoshi", sans-serif;
+  --archetype-font-mono: "Fragment Mono", monospace;
+}
+
+/* 6. HIGH-CRAFT SURFACE, LIGHTING & EDITORIAL UTILITIES */
+@layer utilities {
+  .surface-rim {
+    box-shadow: inset 0 1px 0 0 var(--archetype-rim), var(--shadow-card);
+  }
+
+  .surface-glass {
+    background-color: var(--archetype-glass);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: inset 0 1px 0 0 var(--archetype-rim), var(--shadow-elevated);
+  }
+
+  .atmosphere-glow {
+    background-image: radial-gradient(
+      60% 50% at 50% 0%,
+      var(--archetype-accent-soft) 0%,
+      transparent 72%
+    );
+  }
+
+  .editorial-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+    text-wrap: balance;
+  }
+
+  .film-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -194,23 +319,4 @@
     --duration-reveal: 120ms;
     --duration-cinematic: 150ms;
   }
-}
-
-[data-archetype="11-kinetic-lyric-reel-studio"] {
-  --color-surface-canvas: oklch(0.11 0.010 270);
-  --color-surface-elevated: oklch(0.16 0.015 270);
-  --color-ink-primary: oklch(0.98 0.005 90);
-  --color-ink-secondary: oklch(0.76 0.010 270);
-  --color-ink-muted: oklch(0.56 0.012 270);
-  --color-accent-primary: oklch(0.82 0.170 85);
-  --color-border-hairline: oklch(0.25 0.015 270);
-}
-[data-archetype="12-autonomous-multi-agent-canvas"] {
-  --color-surface-canvas: oklch(0.12 0.010 260);
-  --color-surface-elevated: oklch(0.17 0.012 260);
-  --color-ink-primary: oklch(0.96 0.005 90);
-  --color-ink-secondary: oklch(0.74 0.010 260);
-  --color-ink-muted: oklch(0.54 0.012 260);
-  --color-accent-primary: oklch(0.72 0.170 152);
-  --color-border-hairline: oklch(0.24 0.012 260);
 }

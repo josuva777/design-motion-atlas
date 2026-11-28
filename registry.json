@@ -280,6 +280,72 @@
           "target": "~/scripts/detect-slop.mjs"
         }
       ]
+    },
+    {
+      "name": "scroll-video-scrubber",
+      "type": "registry:component",
+      "title": "Scroll-Scrubbed Canvas Video Engine",
+      "files": [
+        {
+          "path": "blocks/scroll-video/ScrollVideoScrubber.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "horizontal-scroll-gallery",
+      "type": "registry:component",
+      "title": "Velocity-Skew Horizontal Scroll Gallery",
+      "files": [
+        {
+          "path": "blocks/scroll-video/HorizontalScrollGallery.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shared-card-morph-transition",
+      "type": "registry:component",
+      "title": "FLIP Shared-Element Mobile Card Morph",
+      "files": [
+        {
+          "path": "blocks/in-app-transitions/SharedCardMorphTransition.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "liquid-tab-bar",
+      "type": "registry:component",
+      "title": "Liquid Spring Thumb-Zone Tab Bar",
+      "files": [
+        {
+          "path": "blocks/in-app-navigation/LiquidTabBar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "elastic-parallax-header",
+      "type": "registry:component",
+      "title": "Elastic Overscroll Parallax Mobile Header",
+      "files": [
+        {
+          "path": "blocks/in-app-headers/ElasticParallaxHeader.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tactile-swipe-deck",
+      "type": "registry:component",
+      "title": "Velocity-Aware Draggable Swipe Deck",
+      "files": [
+        {
+          "path": "blocks/in-app-gestures/TactileSwipeDeck.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

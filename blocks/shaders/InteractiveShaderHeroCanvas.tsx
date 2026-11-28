@@ -7,6 +7,7 @@ interface InteractiveShaderHeroCanvasProps {
   subtitle: string;
   badgeText?: string;
   ctaLabel?: string;
+  secondaryLabel?: string;
   onCtaClick?: () => void;
 }
 
@@ -19,6 +20,7 @@ void main() {
 }
 `;
 
+/* Domain-warped FBM liquid obsidian + warm gold/cobalt specular lighting with fine procedural grain */
 const FRAGMENT_SHADER = `#version 300 es
 precision highp float;
 in vec2 v_uv;
@@ -27,37 +29,82 @@ uniform float u_time;
 uniform vec2 u_pointer;
 uniform vec2 u_resolution;
 
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.52;
+  mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+  for (int i = 0; i < 5; i++) {
+    v += a * noise(p);
+    p = rot * p * 2.02;
+    a *= 0.5;
+  }
+  return v;
+}
+
 void main() {
   vec2 uv = v_uv;
   vec2 aspect = vec2(u_resolution.x / max(u_resolution.y, 1.0), 1.0);
   vec2 p = (uv - 0.5) * aspect;
   vec2 m = (u_pointer - 0.5) * aspect;
 
+  float t = u_time * 0.16;
+  vec2 q = vec2(fbm(p * 1.65 + vec2(t, -t * 0.7)), fbm(p * 1.65 + vec2(3.4, 1.9 - t * 0.5)));
+  vec2 r = vec2(
+    fbm(p * 2.1 + 1.8 * q + vec2(1.7, 9.2) + t * 0.45),
+    fbm(p * 2.1 + 1.8 * q + vec2(8.3, 2.8) - t * 0.35)
+  );
+  float field = fbm(p * 1.8 + 1.5 * r);
+
   float dist = length(p - m);
-  float ripple = sin(dist * 18.0 - u_time * 2.2) * exp(-dist * 3.5);
-  float wave = sin(p.x * 4.5 + u_time * 0.7) * cos(p.y * 4.0 - u_time * 0.5);
-  float field = smoothstep(-0.6, 0.8, wave + ripple * 0.65);
+  float halo = exp(-dist * 2.4);
+  float specular = pow(clamp(field * 1.15 + halo * 0.45, 0.0, 1.0), 3.2);
 
-  vec3 baseDark = vec3(0.06, 0.07, 0.10);
-  vec3 midTone  = vec3(0.12, 0.16, 0.24);
-  vec3 signal   = vec3(0.82, 0.58, 0.24);
+  vec3 obsidian = vec3(0.035, 0.042, 0.068);
+  vec3 slateBlue = vec3(0.095, 0.145, 0.235);
+  vec3 warmAmber = vec3(0.86, 0.58, 0.26);
+  vec3 coolCyan = vec3(0.32, 0.68, 0.84);
 
-  vec3 col = mix(baseDark, midTone, field);
-  col = mix(col, signal, smoothstep(0.28, 0.0, dist) * 0.35);
+  vec3 col = mix(obsidian, slateBlue, smoothstep(0.18, 0.82, field));
+  col = mix(col, coolCyan, smoothstep(0.55, 0.95, q.x) * 0.28);
+  col += warmAmber * specular * 0.42;
+  col += warmAmber * halo * 0.18;
 
-  outColor = vec4(col, 1.0);
+  /* Editorial vignette + ultra-fine film grain */
+  float vignette = smoothstep(1.25, 0.25, length(p));
+  col *= mix(0.45, 1.0, vignette);
+  float grain = (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * 0.028;
+  col += grain;
+
+  outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
 `;
 
 export function InteractiveShaderHeroCanvas({
   title,
   subtitle,
-  badgeText = "WEBGL 2 REALTIME SURFACE",
+  badgeText = "WEBGL2 REALTIME ENGINE",
   ctaLabel = "Explore Architecture",
+  secondaryLabel = "Scroll to inspect",
   onCtaClick,
 }: InteractiveShaderHeroCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const pointerRef = useRef<{ x: number; y: number }>({ x: 0.5, y: 0.5 });
+  const targetPointerRef = useRef<{ x: number; y: number }>({ x: 0.58, y: 0.44 });
+  const currentPointerRef = useRef<{ x: number; y: number }>({ x: 0.58, y: 0.44 });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -96,34 +143,29 @@ export function InteractiveShaderHeroCanvas({
     gl.attachShader(program, vs);
     gl.attachShader(program, fs);
     gl.linkProgram(program);
-    gl.useProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
 
-    const posBuffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-      gl.STATIC_DRAW
-    );
+    const quad = new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
 
     const posLoc = gl.getAttribLocation(program, "a_position");
-    gl.enableVertexAttribArray(posLoc);
-    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
-
     const timeLoc = gl.getUniformLocation(program, "u_time");
-    const ptrLoc = gl.getUniformLocation(program, "u_pointer");
+    const pointerLoc = gl.getUniformLocation(program, "u_pointer");
     const resLoc = gl.getUniformLocation(program, "u_resolution");
 
     let rafId = 0;
     let isVisible = true;
-    const startTime = performance.now();
+    const start = performance.now();
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.floor(canvas.clientWidth * dpr);
-      canvas.height = Math.floor(canvas.clientHeight * dpr);
+      canvas.width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+      canvas.height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
+
     resize();
     window.addEventListener("resize", resize);
 
@@ -136,64 +178,105 @@ export function InteractiveShaderHeroCanvas({
     observer.observe(canvas);
 
     const render = (now: number) => {
-      if (isVisible) {
-        const elapsed = (now - startTime) * 0.001;
-        gl.uniform1f(timeLoc, elapsed);
-        gl.uniform2f(ptrLoc, pointerRef.current.x, pointerRef.current.y);
-        gl.uniform2f(resLoc, canvas.width, canvas.height);
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-      }
       rafId = requestAnimationFrame(render);
+      if (!isVisible) return;
+
+      /* Smooth damped pointer inertia */
+      currentPointerRef.current.x +=
+        (targetPointerRef.current.x - currentPointerRef.current.x) * 0.06;
+      currentPointerRef.current.y +=
+        (targetPointerRef.current.y - currentPointerRef.current.y) * 0.06;
+
+      gl.useProgram(program);
+      gl.enableVertexAttribArray(posLoc);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+      gl.uniform1f(timeLoc, (now - start) * 0.001);
+      gl.uniform2f(
+        pointerLoc,
+        currentPointerRef.current.x,
+        currentPointerRef.current.y
+      );
+      gl.uniform2f(resLoc, canvas.width, canvas.height);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
+
     rafId = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(rafId);
-      observer.disconnect();
       window.removeEventListener("resize", resize);
+      observer.disconnect();
+      gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
     };
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    pointerRef.current = {
+    targetPointerRef.current = {
       x: (e.clientX - rect.left) / Math.max(rect.width, 1),
-      y: 1.0 - (e.clientY - rect.top) / Math.max(rect.height, 1),
+      y: 1 - (e.clientY - rect.top) / Math.max(rect.height, 1),
     };
   };
 
   return (
     <section
       onPointerMove={handlePointerMove}
-      className="relative min-h-[88vh] w-full overflow-hidden bg-surface-canvas text-ink-primary border-b border-border-hairline flex items-end p-6 md:p-14"
+      className="relative min-h-[100dvh] w-full overflow-hidden bg-surface-canvas text-ink-primary flex flex-col justify-between px-6 py-8 md:px-14 md:py-12 border-b border-border-hairline"
     >
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 h-full w-full pointer-events-none"
         aria-hidden="true"
+        className="absolute inset-0 h-full w-full pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="film-grain absolute inset-0 pointer-events-none"
       />
 
-      <div className="relative z-10 max-w-4xl space-y-5">
-        <span className="inline-block px-3 py-1 bg-surface-elevated border border-border-hairline font-mono text-xs uppercase tracking-widest text-ink-secondary">
-          {badgeText}
+      <header className="relative z-10 flex items-center justify-between gap-4">
+        <div className="surface-glass inline-flex items-center gap-2.5 rounded-full border border-border-hairline px-4 py-1.5">
+          <span className="h-2 w-2 rounded-full bg-accent-primary" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-primary">
+            {badgeText}
+          </span>
+        </div>
+        <span className="hidden sm:inline-block font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted tabular-nums">
+          60 FPS · DPR 1.5 MAX
         </span>
-        <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[0.94] text-ink-primary">
+      </header>
+
+      <div className="relative z-10 max-w-5xl my-auto py-16">
+        <h1 className="editorial-display text-5xl sm:text-7xl lg:text-[6.75rem] font-semibold text-ink-primary">
           {title}
         </h1>
-        <p className="font-sans text-base sm:text-lg text-ink-secondary max-w-[60ch]">
+        <p className="mt-6 max-w-[52ch] font-sans text-base sm:text-xl leading-relaxed text-ink-secondary">
           {subtitle}
         </p>
-        <div className="pt-2">
+
+        <div className="mt-10 flex flex-wrap items-center gap-5">
           <button
             type="button"
             onClick={onCtaClick}
-            className="min-h-[44px] px-6 py-3 bg-accent-primary text-surface-canvas font-mono text-xs uppercase tracking-wider font-semibold hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary transition-opacity"
+            className="surface-rim inline-flex min-h-[52px] items-center gap-3 rounded-full bg-accent-primary px-7 py-3.5 font-sans text-sm font-semibold tracking-tight text-surface-canvas hover:opacity-95 active:scale-95 transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
           >
-            {ctaLabel} →
+            <span>{ctaLabel}</span>
+            <span aria-hidden="true">→</span>
           </button>
+          <span className="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
+            {secondaryLabel}
+          </span>
         </div>
       </div>
+
+      <footer className="relative z-10 flex items-center justify-between border-t border-border-hairline/60 pt-5 text-xs text-ink-muted font-mono uppercase tracking-[0.14em]">
+        <span>INTERACTIVE FBM LIGHT FIELD</span>
+        <span className="tabular-nums">MOVE CURSOR TO WARP SPECULAR</span>
+      </footer>
     </section>
   );
 }
