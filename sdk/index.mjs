@@ -1,5 +1,5 @@
 /**
- * sdk/index.mjs — Unified Code-Mode SDK Dispatcher (Design Motion Atlas v8.0)
+ * sdk/index.mjs — Unified Code-Mode SDK Dispatcher (Design Motion Atlas)
  * Exposes all 7 real executable modules through a single lightweight code protocol.
  */
 

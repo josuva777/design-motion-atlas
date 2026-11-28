@@ -9,7 +9,7 @@ const CONTEXT7_BASE = "https://context7.com/api/v1";
 async function fetchJsonOrText(url, headers = {}) {
   const res = await fetch(url, {
     headers: {
-      "User-Agent": "design-motion-atlas-v8-codemode",
+      "User-Agent": "design-motion-atlas-codemode",
       ...headers,
     },
     signal: AbortSignal.timeout(12000),

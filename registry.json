@@ -244,7 +244,7 @@
     {
       "name": "all",
       "type": "registry:item",
-      "title": "Complete Design Motion Atlas v5.0 Suite (All 16 Blocks + Rules)",
+      "title": "Complete Design Motion Atlas Suite (All Blocks + Rules)",
       "registryDependencies": [
         "josuva777/design-motion-atlas/smooth-scroll-provider",
         "josuva777/design-motion-atlas/editorial-curtain-title",

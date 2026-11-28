@@ -51,7 +51,7 @@ export async function fetchShadcnRegistryItem({ registryUrl }) {
     throw new Error("fetchShadcnRegistryItem requires an https:// registry JSON URL.");
   }
   const res = await fetch(url, {
-    headers: { "User-Agent": "design-motion-atlas-v8-codemode" },
+    headers: { "User-Agent": "design-motion-atlas-codemode" },
     signal: AbortSignal.timeout(12000),
   });
   if (!res.ok) {

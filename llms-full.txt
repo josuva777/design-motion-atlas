@@ -1,4 +1,4 @@
-# Design Motion Atlas v5.0 — Full API, Props & Domain Work Catalog
+# Design Motion Atlas — Full API, Props & Domain Work Catalog
 ## 1. Domain Deliverable Catalog (Unlimited Scope Across 12 Archetypes)
 1. **01-b2b-fintech-precision**: Reconciliation workspaces, live order books, SQL/telemetry consoles, audit trails.
 2. **02-art-editorial-atelier**: Museum exhibition archives, fashion lookbooks, curatorial hover indexes, typography specimens.

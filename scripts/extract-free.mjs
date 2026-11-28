@@ -8,7 +8,7 @@ import fs from "node:fs";
 const target = process.argv[2];
 if (!target) {
   console.log(`
-100% Free Live Design & Motion Extractor (Shell-Safe v3.0)
+100% Free Live Design & Motion Extractor (Shell-Safe)
 ----------------------------------------------------------
 Usage:
   1. Extract live website DOM tokens, interactions & runtime animations (via designlang & dembrandt):

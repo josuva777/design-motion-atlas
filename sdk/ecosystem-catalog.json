@@ -1,9 +1,9 @@
 {
   "version": "8.0.0",
-  "protocol": "code-mode-mcp-v8",
-  "description": "27 verified UI, design-taste, motion, 3D, live-docs (Context7), video-cinema, and browser QA ecosystems callable via Design Motion Atlas Code-Mode SDK.",
+  "protocol": "code-mode-mcp",
+  "description": "28 verified UI, design-taste, motion, 3D, live-docs (Context7), video-cinema, and browser QA ecosystems callable via Design Motion Atlas Code-Mode SDK.",
   "entries": [
-    { "id": "design-motion-atlas", "category": "core-mcp", "name": "Design Motion Atlas v8.0 Code-Mode MCP", "url": "https://github.com/josuva777/design-motion-atlas", "install": "node mcp-server/index.mjs", "sdkAction": "archetypes.listArchetypes", "whenToUse": "Primary 3-tool Code-Mode orchestrator for Awwwards web, scroll-as-video cinema, tactile mobile apps, and 15-rule anti-slop auditing." },
+    { "id": "design-motion-atlas", "category": "core-mcp", "name": "Design Motion Atlas Code-Mode MCP", "url": "https://github.com/josuva777/design-motion-atlas", "install": "node mcp-server/index.mjs", "sdkAction": "archetypes.listArchetypes", "whenToUse": "Primary 3-tool Code-Mode orchestrator for Awwwards web, scroll-as-video cinema, tactile mobile apps, and 15-rule anti-slop auditing." },
     { "id": "context7", "category": "live-docs-mcp", "name": "Upstash Context7 MCP", "url": "https://github.com/upstash/context7", "install": "npx -y @upstash/context7-mcp@latest", "sdkAction": "context7.searchLibrary", "whenToUse": "Fetch up-to-date library docs (GSAP, Lenis, Tailwind v4, React 19, Three.js, Remotion, Motion) so agents never hallucinate deprecated APIs." },
     { "id": "emilkowalski-skills", "category": "design-taste-skill", "name": "emilkowalski/skills", "url": "https://github.com/emilkowalski/skills", "install": "npx skills add emilkowalski/skills", "sdkAction": "skills.installExternalSkill", "whenToUse": "Real design-engineering & animation craft skills (find-animation-opportunities, spring physics, tactile micro-interactions)." },
     { "id": "taste-skill", "category": "design-taste-skill", "name": "Leonxlnx/taste-skill", "url": "https://github.com/Leonxlnx/taste-skill", "install": "git clone https://github.com/Leonxlnx/taste-skill.git", "sdkAction": "skills.installExternalSkill", "whenToUse": "Anti-slop frontend design taste skill (design-taste-frontend) for high-craft layout and visual critique." },

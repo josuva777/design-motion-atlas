@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tests/run-scanner-tests.mjs — Automated Regression Test Suite for Design Motion Atlas v4.0
+// tests/run-scanner-tests.mjs — Automated Regression Test Suite for Design Motion Atlas
 import assert from "node:assert/strict";
 import { scanContent, SLOP_RULES } from "../scripts/detect-slop.mjs";
 

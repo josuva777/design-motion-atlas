@@ -1,4 +1,4 @@
-/* src/styles/globals.css — Tailwind v4 Visual Craft, Depth & Anti-Slop Engine (v6.0) */
+/* src/styles/globals.css — Tailwind v4 Visual Craft, Depth & Anti-Slop Engine */
 /* Real Commercial-Free Foundry Imports (Fontshare + Google Fonts) so display & mono fonts never fall back to system Arial */
 @import url("https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=clash-grotesk@500,600,700&f[]=general-sans@400,500,600&f[]=satoshi@400,500,700&f[]=cabinet-grotesk@500,700,800&f[]=switzer@400,500,600&f[]=zodiak@400,600,700&f[]=sentient@400,600&f[]=panchang@600,700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Fragment+Mono:ital@0;1&family=Martian+Mono:wght@400;500;600&family=Young+Serif&display=swap");

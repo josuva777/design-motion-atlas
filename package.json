@@ -6,7 +6,7 @@
   "description": "Production Code-Mode MCP & Executable SDK for Awwwards/Scroll-as-Video Web, Zomato/Apple-Grade Mobile UI, Context7 Live Docs, Cinema Video Pipelines (rea-video, capsule-cinema, video-shotcraft), and Visual QA",
   "scripts": {
     "mcp": "node mcp-server/index.mjs",
-    "test": "node tests/run-v8-tests.mjs",
+    "test": "node tests/run-all-tests.mjs",
     "init:project": "node scripts/init-project.mjs",
     "audit:slop": "node scripts/detect-slop.mjs",
     "audit:spec": "node scripts/verify-spec.mjs",

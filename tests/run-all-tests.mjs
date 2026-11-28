@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * tests/run-v8-tests.mjs — Full End-to-End Verification Suite for Design Motion Atlas v8.0
+ * tests/run-all-tests.mjs — Full End-to-End Verification Suite for Design Motion Atlas
  * Tests:
  *  1. 15-Rule Anti-Slop Scanner regression suite
  *  2. 12-Archetype + 23-Block Contract Verification
@@ -17,7 +17,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { dispatchSdkCall, searchEcosystemCatalog } from "../sdk/index.mjs";
 
-console.log("\n=== Design Motion Atlas v8.0 End-to-End Verification ===");
+console.log("\n=== Design Motion Atlas End-to-End Verification ===");
 
 // 1. Existing 15-rule scanner + 12-archetype/23-block spec audit
 execFileSync("node", ["tests/run-scanner-tests.mjs"], { stdio: "inherit", shell: false });
@@ -52,7 +52,7 @@ console.log("  ✓ Zero-Fake Media Policy verified (refuses silent SVG placehold
 
 // 4. Real Code-Mode MCP stdio JSON-RPC 2.0 test
 const mcpInput = [
-  { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "v8-test", version: "1.0" } } },
+  { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "atlas-test", version: "1.0" } } },
   { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
   { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "discover_sdk", arguments: { query: "context7" } } },
   { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "run_sdk", arguments: { action: "archetypes.listArchetypes", params: {} } } },
@@ -90,7 +90,7 @@ console.log(`  ✓ Code-Mode MCP verified (3 meta-tools, 12 archetypes, ${blockR
 // 5. Real ffmpeg WebP frame slicing test (when ffmpeg is installed)
 const envInfo = await dispatchSdkCall("media.checkEnvironment", {});
 if (envInfo.binaries.ffmpeg) {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "atlas-v8-frames-"));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "atlas-frames-"));
   const sampleMp4 = path.join(tmpDir, "test-clip.mp4");
   const framesDir = path.join(tmpDir, "frames");
   execFileSync(
@@ -112,4 +112,4 @@ if (envInfo.binaries.ffmpeg) {
   console.log("  ⚠ ffmpeg not installed in this environment (skipped live WebP slicing test)");
 }
 
-console.log("\n[ALL v8.0 TESTS PASSED] 100% verified, zero placeholders.\n");
+console.log("\n[ALL TESTS PASSED] 100% verified, zero placeholders.\n");

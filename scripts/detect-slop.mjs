@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/detect-slop.mjs — Enterprise 15-Rule P0/P1/P2 AI Slop Scanner (v4.0)
+// scripts/detect-slop.mjs — Enterprise 15-Rule P0/P1/P2 AI Slop Scanner
 // Scans every target file and reports EVERY single match across all 15 rules.
 
 import fs from "node:fs";

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Design Motion Atlas v8.0 — Production 3-Tool Code-Mode MCP Server (stdio JSON-RPC 2.0)
+ * Design Motion Atlas — Production 3-Tool Code-Mode MCP Server (stdio JSON-RPC 2.0)
  *
  * Follows the Code-Mode pattern: instead of flooding agent context with 30+ MCP schemas,
  * exposes exactly 3 ultra-lightweight meta-tools (<1,000 tokens total):
@@ -132,7 +132,7 @@ async function processLine(line) {
       sendResponse(id, {
         resources: [
           { uri: "atlas://ecosystem-catalog", name: "28-Entry Ecosystem Catalog", mimeType: "application/json" },
-          { uri: "atlas://globals-css", name: "Atlas v8.0 globals.css", mimeType: "text/css" },
+          { uri: "atlas://globals-css", name: "Atlas globals.css", mimeType: "text/css" },
         ],
       });
     } else if (method === "resources/read") {

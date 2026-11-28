@@ -3,7 +3,7 @@
     "design-motion-atlas": {
       "command": "node",
       "args": ["mcp-server/index.mjs"],
-      "description": "Design Motion Atlas v8.0 3-Tool Code-Mode MCP (dispatches 28+ UI, Context7, taste-skill, video-cinema, ffmpeg, and Visual QA SDK modules in <1k tokens)."
+      "description": "Design Motion Atlas 3-Tool Code-Mode MCP (dispatches 28+ UI, Context7, taste-skill, video-cinema, ffmpeg, and Visual QA SDK modules in <1k tokens)."
     },
     "context7": {
       "command": "npx",

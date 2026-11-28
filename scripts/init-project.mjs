@@ -44,11 +44,11 @@ const ARCHETYPE_MAP = {
 const rawPrimary = getArg("--archetype", "");
 const rawSecondary = getArg("--secondary", "03-spatial-webgl-flagship");
 const projectName = getArg("--name", "Flagship Atlas Project");
-const vision = getArg("--vision", "High-craft, zero-slop interface engineered with Design Motion Atlas v4.0.");
+const vision = getArg("--vision", "High-craft, zero-slop interface engineered with Design Motion Atlas.");
 
 if (!rawPrimary) {
   console.log(`
-Design Motion Atlas v4.0 — Project Bootstrapper & Recipe Compiler
+Design Motion Atlas — Project Bootstrapper & Recipe Compiler
 =================================================================
 Usage:
   npm run init:project -- --name "Project Name" --archetype <slug-or-short-code> [--secondary <slug>] [--vision "Product vision"]

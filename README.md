@@ -1,81 +1,102 @@
-# Design Motion Atlas (v4.0 — Enterprise Flagship Edition)
+# Design Motion Atlas
 
-**A portable toolkit for distinctive interface design, expressive motion systems, Zomato/Airbnb-grade in-app micro-interactions, and agent-ready UI across Antigravity, Claude Code, OpenAI Codex/ChatGPT, Google Gemini CLI, Cursor, Windsurf, and GitHub Copilot.**
+**Dual-mode UI Craft Repository & 3-Tool Code-Mode MCP** for building Awwwards-grade flagship editorial sites, scroll-as-video cinema experiences, tactile consumer mobile apps, and agentic interfaces across Antigravity, Cursor, Claude Code, Codex, Gemini CLI, Windsurf, and GitHub Copilot.
 
----
-
-## Why Design Motion Atlas v4.0 Eliminates AI Slop Completely
-
-| Capability Layer | What Generic AI Prompts Produce | What Design Motion Atlas v4.0 Enforces |
-| :--- | :--- | :--- |
-| **1. Compiler Color & Token Lock (`src/styles/globals.css`)** | `bg-indigo-500`, `bg-purple-200`, `bg-fuchsia-500`, or hardcoded `#hex` | Resets `--color-*: initial` in Tailwind v4 and provides **10 complete OKLCH domain themes** (`01` through `10`). |
-| **2. 15-Rule Multi-Hit Slop Scanner (`scripts/detect-slop.mjs`)** | Misses `next/font` `Inter`, `font-['Inter']`, reordered `bg-clip-text`, or stops at first match | Scans every line & multiline block across **15 P0/P1/P2 rules**, backed by an automated regression test suite (`npm run test:scanner`). |
-| **3. 1-Command Project Bootstrapper (`scripts/init-project.mjs`)** | Requires manual copying of archetype files when starting a new app | Run `npm run init:project -- --name "My App" --archetype art --secondary webgl` to compile root `DESIGN.md`, `ui-spec.yaml`, and `recipes/ui-recipe.yaml` in 1 second. |
-| **4. 12 Production `.tsx` Motion & In-App Blocks (`blocks/` + `registry.json`)** | Static screenshots or broken raw `useEffect` animations | Includes **12 ready-to-use `.tsx` components**: WebGL 2 shader hero, GSAP scroll-pinned hero, art atelier curtain index, B2B crosshair telemetry matrix, Zomato-style odometer cart stepper, velocity bottom sheet, wave skeleton loader, dynamic status island, `Cmd+K` liquid command bar, and AG-UI inline diff approval card. |
-| **5. 42+ Free Reference Sources + Self-Updating CLI (`reference-index/`)** | Reuses the same 1 or 2 templates forever | 42+ free galleries, open-source component registries, and free commercial font foundries ([Fontshare](https://www.fontshare.com/), [UNCUT.wtf](https://uncut.wtf/), [Velvetyne](https://velvetyne.fr/)) + `npm run add:ref` and `npm run extract:url` (shell-safe & YAML-safe). |
-| **6. CI & Pre-Commit Enforcement (`.github/workflows/atlas-ci.yml`)** | Only checks rules in one editor | Ships with a GitHub Actions CI pipeline + `npm run install:hooks` Git pre-commit gate so Antigravity, Cursor, Claude Code, and terminal commits are verified automatically. |
+Design Motion Atlas pairs a strict anti-slop design system (**12 domain archetypes**, **Tailwind v4 OKLCH token lock**, **23 registry blocks**, and a **15-rule static scanner**) with a lightweight **3-tool Code-Mode MCP server** (`discover_sdk`, `run_sdk`, `audit_and_verify`) that keeps agent tool schemas under 1,000 tokens while dispatching live library documentation, component registries, video cinema pipelines, and headless browser Visual QA.
 
 ---
 
-## Replace v2 in Your GitHub Repo in 60 Seconds
+## Repository Structure
 
-Unzip `design-motion-atlas-v4.0.zip`, copy its contents directly into your local `design-motion-atlas` folder (replacing the old v2 files), and run:
-
-```bash
-# 1. Verify all 15 Anti-Slop rules, 10 Archetype Specs, and 15/15 Unit Tests pass
-npm run audit:all && npm run test:scanner
-
-# 2. Install the automatic Git pre-commit hook for Antigravity / Cursor / CLI
-npm run install:hooks
-
-# 3. Commit and push v4.0 to https://github.com/josuva777/design-motion-atlas
-git add .
-git commit -m "feat: upgrade to Design Motion Atlas v4.0 enterprise flagship edition"
-git push origin main
+```text
+design-motion-atlas/
+├── archetypes/                 # 12 domain design contracts (DESIGN.md, ui-spec.yaml, tokens.dtcg.json)
+├── blocks/                     # Production React/TSX motion, WebGL2, scroll-video, mobile & agentic blocks
+├── samples/                    # Full-surface reference blueprints (flagship web, mobile commerce, lyric reel)
+├── examples/                   # Standalone browser demos (examples/showcase.html)
+├── sdk/                        # Executable Code-Mode SDK modules + 28-entry ecosystem-catalog.json
+├── mcp-server/                 # Stdio JSON-RPC 2.0 3-tool Code-Mode MCP server (index.mjs)
+├── scripts/                    # CLI scanners, spec verifiers, project bootstrapper & media/frame tools
+├── tests/                      # End-to-end verification (run-all-tests.mjs) & scanner suite
+├── .well-known/agent-skills/   # Focused modular SKILL.md routers for AI coding agents
+├── src/styles/globals.css      # Tailwind v4 compiler lock, Fontshare/Google Fonts & depth utilities
+├── .mcp.json                   # Pre-wired MCP config (design-motion-atlas, context7, chrome-devtools)
+└── registry.json               # shadcn-compatible block registry
 ```
 
 ---
 
-## Complete CLI Command Reference (`package.json`)
+## Quickstart
+
+### 1. Connect `.mcp.json`
+
+The repository ships with [`.mcp.json`](.mcp.json) configured for three complementary MCP servers:
+
+| Server | Command | Purpose |
+| :--- | :--- | :--- |
+| `design-motion-atlas` | `node mcp-server/index.mjs` | Exposes `discover_sdk`, `run_sdk`, and `audit_and_verify` across all local archetypes, blocks, and SDK actions. |
+| `context7` | `npx -y @upstash/context7-mcp@latest` | Live Upstash Context7 documentation lookup for GSAP, Lenis, Tailwind v4, React 19, Three.js, and Remotion. |
+| `chrome-devtools` | `npx -y chrome-devtools-mcp@latest` | Live browser inspection, console/FPS telemetry, and `1440x900` + `360x800` visual checks. |
+
+You can also start the Code-Mode MCP server directly:
 
 ```bash
-# Bootstrap any new website or app project with a Primary + Secondary Archetype blend
-npm run init:project -- --name "Kuro Atelier" --archetype art --secondary webgl --vision "Interactive 3D architectural monograph"
+npm run mcp
+```
 
-# Run the 15-rule P0/P1/P2 Anti-Slop Scanner
-npm run audit:slop
+### 2. Modular Agent Skills (`.well-known/agent-skills/`)
 
-# Run the Programmatic Spec, Token & Block Sync Verifier
-npm run audit:spec
+To avoid loading every archetype into context at once, route tasks through the focused skills:
 
-# Run the Automated 15-Rule Scanner Unit Test Suite
-npm run test:scanner
+- **`design-motion-atlas`**: Master router and MCP orchestrator ([`SKILL.md`](.well-known/agent-skills/design-motion-atlas/SKILL.md))
+- **`awwwards-editorial-web`**: Display typography, WebGL2 shaders, Lenis + GSAP choreography, and rim-lit surfaces ([`SKILL.md`](.well-known/agent-skills/awwwards-editorial-web/SKILL.md))
+- **`tactile-mobile-app-ui`**: Photo-forward consumer flows, odometer cart steppers, spring bottom sheets, and thumb-zone ergonomics ([`SKILL.md`](.well-known/agent-skills/tactile-mobile-app-ui/SKILL.md))
+- **`scroll-video-cinema`**: Frame-locked scroll-as-video sites and code-drawn cinema pipelines ([`SKILL.md`](.well-known/agent-skills/scroll-video-cinema/SKILL.md))
 
-# Add a new reference website to reference-index/custom-sources.yaml (100% YAML-safe)
-npm run add:ref -- --name "Lusion" --url "https://lusion.co?ref=awwwards&mode=webgl" --domain "03-spatial-webgl-flagship" --extract "WebGL fluid transitions and scroll camera choreography"
+### 3. Scroll-as-Video Cinema Pipeline
 
-# Register any new .tsx UI block you build into registry.json
-npm run add:block -- --name "custom-promo-modal" --title "Spring Promo Modal" --path "blocks/in-app-sheets/SpringBottomSheetModal.tsx" --desc "Velocity-aware mobile bottom sheet" --deps "gsap,@gsap/react"
+Build frame-scrubbed Apple/Awwwards-style product stories without relying on fragile `<video currentTime>` seeking:
 
-# Extract live design tokens & runtime animations from any URL (100% Free & Shell-safe)
-npm run extract:url -- "https://minimal.gallery/websites/?cat=architecture"
+1. **Reverse-engineer or distil recipes**: Install [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) for shot-by-shot breakdowns or [`JuneYaooo/capsule-cinema`](https://github.com/JuneYaooo/capsule-cinema) for reusable video recipes via `run_sdk("skills.installExternalSkill", { repo: "..." })`.
+2. **Code-drawn Remotion cinema (zero API key)** or **cloud media generation**:
+   - Zero-key Remotion cinema: `run_sdk("skills.installExternalSkill", { repo: "Vincentwei1021/video-shotcraft" })`
+   - Cloud AI video/image generation via [`sdk/media.mjs`](sdk/media.mjs) (strict zero-fake policy—refuses placeholder SVGs; configure `FAL_KEY`, `REPLICATE_API_TOKEN`, or `GEMINI_API_KEY`).
+3. **Slice video to WebP frames with `ffmpeg`**:
+   ```bash
+   npm run video:frames -- --input assets/hero.mp4 --out public/frames --fps 24 --width 1280
+   ```
+4. **Mount the scrubber**: Pass the generated `frames-manifest.json` frame URLs into [`blocks/scroll-video/ScrollVideoScrubber.tsx`](blocks/scroll-video/ScrollVideoScrubber.tsx) inside [`blocks/smooth-scroll/SmoothScrollProvider.tsx`](blocks/smooth-scroll/SmoothScrollProvider.tsx).
+
+### 4. Live Visual QA Gate
+
+[`sdk/visual-qa.mjs`](sdk/visual-qa.mjs) and the `audit_and_verify` MCP tool verify live URLs across `1440x900` (desktop) and `360x800` (mobile) for loaded web fonts (`document.fonts`), broken `<img>` tags, horizontal overflow, console/page errors, and PNG screenshots.
+
+To enable headless Playwright verification locally:
+
+```bash
+npm i -D playwright && npx playwright install chromium
 ```
 
 ---
 
-## Complete 12-Block Component Registry (`blocks/` & `registry.json`)
+## Verification & CLI Commands
 
-| Block ID | File Path | Domain & Purpose |
-| :--- | :--- | :--- |
-| `smooth-scroll-provider` | `blocks/smooth-scroll/SmoothScrollProvider.tsx` | Single-scroller `Lenis` + `GSAP ScrollTrigger` provider with reduced-motion fallback. |
-| `editorial-curtain-title` | `blocks/text-reveal/EditorialCurtainTitle.tsx` | Line-by-line masked headline reveal triggered at `start: "top 85%"`. |
-| `scroll-pinned-hero-stage` | `blocks/hero-stage/ScrollPinnedHeroStage.tsx` | Pinned viewport hero scrubbing `clip-path` mask and staggered telemetry cards. |
-| `interactive-shader-hero-canvas` | `blocks/shaders/InteractiveShaderHeroCanvas.tsx` | Zero-dependency WebGL 2 fragment shader hero with pointer ripples, DPR cap (`1.5`), and off-screen pause. |
-| `archival-index-curtain-preview` | `blocks/art-atelier/ArchivalIndexCurtainPreview.tsx` | Minimal Gallery / Awwwards style monograph index with velocity-tracked floating image preview. |
-| `crosshair-telemetry-matrix` | `blocks/b2b-telemetry/CrosshairTelemetryMatrix.tsx` | Institutional B2B/Fintech 1px hairline matrix with synchronized time-slice hover across all cards. |
-| `spring-bottom-sheet-modal` | `blocks/in-app-sheets/SpringBottomSheetModal.tsx` | Zomato/Swiggy style touch-drag-to-dismiss mobile bottom sheet (`>110px` threshold) and desktop spring modal. |
-| `tactile-cart-counter-pill` | `blocks/in-app-commerce/TactileCartCounterPill.tsx` | Morphs from `ADD +` into a `− / 1 / +` mechanical odometer stepper + floating bottom `"View Cart →"` bar. |
-| `choreographed-skeleton-loader` | `blocks/in-app-loaders/ChoreographedSkeletonLoader.tsx` | Directional wave shimmer skeleton that smoothly cross-fades and unmasks loaded content. |
-| `dynamic-status-island-toast` | `blocks/in-app-feedback/DynamicStatusIslandToast.tsx` | Dynamic Island live order/action status pill (`Order Placed` → `Kitchen Preparing` → `14 MINS`). |
-| `liquid-command-bar` | `blocks/agentic-ui/LiquidCommandBar.tsx` | Keyboard-first `Cmd+K` command bar replacing corner chat bubbles with inline AG-UI intent execution. |
-| `inline-diff-approval-card` | `blocks/agentic-ui/InlineDiffApprovalCard.tsx` | Human-in-the-loop before/after diff card with `[Approve ↵]` and `[Reject ESC]` actions. |
+Run the full verification suite and static/spec audits after any change:
+
+```bash
+# Full end-to-end suite (15 anti-slop rules, 12 archetypes, 23 registry items, MCP stdio JSON-RPC, zero-fake media, ffmpeg WebP test)
+npm test
+
+# Static 15-rule P0/P1/P2 anti-slop scanner + archetype/token/registry sync verifier
+npm run audit:all
+```
+
+Additional helper scripts in [`package.json`](package.json):
+
+```bash
+npm run audit:slop      # Run 15-rule anti-slop scanner only
+npm run audit:spec      # Verify archetypes, tokens.dtcg.json, globals.css & registry.json sync
+npm run test:scanner    # Run scanner unit regression tests
+npm run init:project    # Bootstrap a project recipe from a primary + secondary archetype
+npm run install:hooks   # Install Git pre-commit anti-slop hook
+```

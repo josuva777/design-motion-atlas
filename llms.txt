@@ -1,4 +1,4 @@
-# Design Motion Atlas v8.0 — Code-Mode MCP & Executable SDK (josuva777/design-motion-atlas)
+# Design Motion Atlas — Code-Mode MCP & Executable SDK (josuva777/design-motion-atlas)
 > Dual-Mode Repository & 3-Tool Code-Mode MCP (<1,000 tokens schema) wrapping 28 verified UI, design-taste, Context7 live docs, video-cinema (rea-video, capsule-cinema, video-shotcraft), ffmpeg frame-slicing, and Playwright Visual QA modules.
 
 ## Quickstart (Code-Mode MCP + Full Test Suite)

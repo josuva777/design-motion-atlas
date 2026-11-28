@@ -1,4 +1,4 @@
-# AGENTS.md — Universal Visual Craft, Motion & Anti-Slop Contract (v6.0)
+# AGENTS.md — Universal Visual Craft, Motion & Anti-Slop Contract
 
 ## 1. Pre-Flight Protocol & Focused Skill Routing (Mandatory First Step)
 Do NOT drown context by reading all 12 archetypes at once. Route cleanly:
