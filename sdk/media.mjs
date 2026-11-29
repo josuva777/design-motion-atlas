@@ -1,6 +1,6 @@
 /**
  * sdk/media.mjs — Production Media Generation Bridge (ZERO fake SVG fallbacks)
- * Makes real API calls to Fal.ai (FAL_KEY), Replicate (REPLICATE_API_TOKEN), or Gemini (GEMINI_API_KEY).
+ * Makes real API calls to Fal.ai (FAL_KEY) or Replicate (REPLICATE_API_TOKEN).
  * Fails loudly with exact configuration instructions if no provider key is configured.
  */
 
@@ -10,7 +10,8 @@ import { execFileSync } from "node:child_process";
 
 function hasBinary(cmd) {
   try {
-    execFileSync("which", [cmd], { stdio: "ignore", shell: false });
+    const probe = process.platform === "win32" ? "where.exe" : "which";
+    execFileSync(probe, [cmd], { stdio: "ignore", shell: false });
     return true;
   } catch {
     return false;
@@ -22,7 +23,6 @@ export function checkEnvironment() {
     providers: {
       fal: Boolean(process.env.FAL_KEY),
       replicate: Boolean(process.env.REPLICATE_API_TOKEN),
-      gemini: Boolean(process.env.GEMINI_API_KEY),
     },
     binaries: {
       ffmpeg: hasBinary("ffmpeg"),

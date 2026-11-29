@@ -38,7 +38,24 @@ export function sliceVideoToFrames({
   if (!input || !fs.existsSync(input)) {
     throw new Error(`Input video not found: ${input}`);
   }
+  const numericFps = Number(fps);
+  const numericWidth = Number(width);
+  const numericQuality = Number(quality);
+  if (!Number.isFinite(numericFps) || numericFps < 1 || numericFps > 120) {
+    throw new Error("fps must be a number between 1 and 120.");
+  }
+  if (!Number.isInteger(numericWidth) || numericWidth < 64 || numericWidth > 7680) {
+    throw new Error("width must be an integer between 64 and 7680.");
+  }
+  if (!Number.isFinite(numericQuality) || numericQuality < 1 || numericQuality > 100) {
+    throw new Error("quality must be a number between 1 and 100.");
+  }
   fs.mkdirSync(outDir, { recursive: true });
+  for (const entry of fs.readdirSync(outDir)) {
+    if (/^frame-\d{4}\.webp$/i.test(entry) || entry === "frames-manifest.json") {
+      fs.rmSync(path.join(outDir, entry), { force: true });
+    }
+  }
   const pattern = path.join(outDir, "frame-%04d.webp");
 
   execFileSync(
@@ -48,11 +65,11 @@ export function sliceVideoToFrames({
       "-i",
       input,
       "-vf",
-      `fps=${Number(fps)},scale=${Number(width)}:-2:flags=lanczos`,
+      `fps=${numericFps},scale=${numericWidth}:-2:flags=lanczos`,
       "-c:v",
       "libwebp",
       "-quality",
-      String(Number(quality)),
+      String(numericQuality),
       "-preset",
       "picture",
       pattern,
@@ -70,8 +87,8 @@ export function sliceVideoToFrames({
   const manifest = {
     generatedAt: new Date().toISOString(),
     sourceVideo: path.basename(input),
-    fps: Number(fps),
-    width: Number(width),
+    fps: numericFps,
+    width: numericWidth,
     frameCount: frames.length,
     frameUrls: frames,
   };

@@ -112,8 +112,9 @@ export function ZomatoFoodFlowSample() {
 
       <div className="px-5 pt-4 space-y-5">
         <DynamicStatusIslandToast
-          state="live"
-          label="Kitchen firing fresh · Rider 1.4 km away"
+          phase="live-tracking"
+          title="Kitchen firing fresh"
+          detail="Rider 1.4 km away"
         />
 
         {/* Photo-Forward Tactile Dish Cards */}

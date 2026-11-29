@@ -4,8 +4,13 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
-const cliTargets = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
+const cliArgs = process.argv.slice(2);
+const jsonOutput = cliArgs.includes("--json");
+const sarifOutput = cliArgs.includes("--sarif");
+const changedOnly = cliArgs.includes("--changed");
+const cliTargets = cliArgs.filter((arg) => !arg.startsWith("--"));
 const TARGET_DIRS = cliTargets.length > 0 ? cliTargets : ["src", "app", "components", "blocks"];
 const EXTENSIONS = new Set([".tsx", ".jsx", ".ts", ".js", ".css"]);
 
@@ -150,7 +155,24 @@ function walkDir(targetPath, fileList = []) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   let violations = [];
-  for (const dir of TARGET_DIRS) {
+  let scanTargets = TARGET_DIRS;
+  if (changedOnly) {
+    try {
+      const base = process.env.GITHUB_BASE_REF
+        ? `origin/${process.env.GITHUB_BASE_REF}`
+        : "HEAD";
+      const changed = execFileSync("git", ["diff", "--name-only", "--diff-filter=ACMR", base], {
+        encoding: "utf8",
+        shell: false,
+      })
+        .split(/\r?\n/)
+        .filter(Boolean);
+      scanTargets = [...new Set(changed)];
+    } catch {
+      scanTargets = [];
+    }
+  }
+  for (const dir of scanTargets) {
     for (const file of walkDir(dir)) {
       const content = fs.readFileSync(file, "utf8");
       violations.push(...scanContent(content, file));
@@ -158,6 +180,29 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
 
   if (violations.length > 0) {
+    if (jsonOutput) {
+      console.error(JSON.stringify({ passed: false, violationCount: violations.length, violations }, null, 2));
+      process.exit(2);
+    }
+    if (sarifOutput) {
+      const rules = SLOP_RULES.map((rule) => ({
+        id: rule.id,
+        shortDescription: { text: rule.message },
+        properties: { severity: rule.severity },
+      }));
+      const results = violations.map((v) => ({
+        ruleId: v.id,
+        level: v.severity === "P0" ? "error" : "warning",
+        message: { text: v.message },
+        locations: [{ physicalLocation: { artifactLocation: { uri: v.file.replace(/\\/g, "/") }, region: { startLine: v.line } } }],
+      }));
+      console.log(JSON.stringify({
+        version: "2.1.0",
+        $schema: "https://json.schemastore.org/sarif-2.1.0.json",
+        runs: [{ tool: { driver: { name: "Design Motion Atlas Anti-Slop", rules } }, results }],
+      }, null, 2));
+      process.exit(2);
+    }
     console.error(`\n[ANTI-SLOP GATE FAILED] Found ${violations.length} AI slop violation(s) across ${SLOP_RULES.length} active rules:\n`);
     for (const v of violations) {
       console.error(`  [${v.severity}] ${v.id} at ${v.file}:${v.line}`);
@@ -166,6 +211,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
     process.exit(2);
   } else {
+    if (jsonOutput) {
+      console.log(JSON.stringify({ passed: true, violationCount: 0, violations: [] }));
+      process.exit(0);
+    }
     console.log(`[ANTI-SLOP GATE PASSED] Zero AI slop tells detected across ${SLOP_RULES.length} active rules.`);
     process.exit(0);
   }

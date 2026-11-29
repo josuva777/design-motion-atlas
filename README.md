@@ -60,7 +60,7 @@ Build frame-scrubbed Apple/Awwwards-style product stories without relying on fra
 1. **Reverse-engineer or distil recipes**: Install [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) for shot-by-shot breakdowns or [`JuneYaooo/capsule-cinema`](https://github.com/JuneYaooo/capsule-cinema) for reusable video recipes via `run_sdk("skills.installExternalSkill", { repo: "..." })`.
 2. **Code-drawn Remotion cinema (zero API key)** or **cloud media generation**:
    - Zero-key Remotion cinema: `run_sdk("skills.installExternalSkill", { repo: "Vincentwei1021/video-shotcraft" })`
-   - Cloud AI video/image generation via [`sdk/media.mjs`](sdk/media.mjs) (strict zero-fake policy—refuses placeholder SVGs; configure `FAL_KEY`, `REPLICATE_API_TOKEN`, or `GEMINI_API_KEY`).
+   - Cloud AI video/image generation via [`sdk/media.mjs`](sdk/media.mjs) (strict zero-fake policy—refuses placeholder SVGs; configure `FAL_KEY` or `REPLICATE_API_TOKEN`).
 3. **Slice video to WebP frames with `ffmpeg`**:
    ```bash
    npm run video:frames -- --input assets/hero.mp4 --out public/frames --fps 24 --width 1280

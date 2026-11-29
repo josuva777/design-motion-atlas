@@ -39,7 +39,8 @@ export function getLocalBlock({ blockPath }) {
     throw new Error("blockPath must start with blocks/, samples/, or src/");
   }
   const full = path.resolve(ROOT_DIR, rel);
-  if (!full.startsWith(ROOT_DIR) || !fs.existsSync(full)) {
+  const relative = path.relative(ROOT_DIR, full);
+  if (relative.startsWith("..") || path.isAbsolute(relative) || !fs.existsSync(full)) {
     throw new Error(`Block not found: ${rel}`);
   }
   return { path: rel, code: fs.readFileSync(full, "utf8") };
@@ -47,8 +48,17 @@ export function getLocalBlock({ blockPath }) {
 
 export async function fetchShadcnRegistryItem({ registryUrl }) {
   const url = String(registryUrl || "").trim();
-  if (!url.startsWith("https://")) {
-    throw new Error("fetchShadcnRegistryItem requires an https:// registry JSON URL.");
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error("fetchShadcnRegistryItem requires a valid https:// registry JSON URL.");
+  }
+  if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
+    throw new Error("fetchShadcnRegistryItem requires an HTTPS registry JSON URL.");
+  }
+  if (/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|0\.|::1)/i.test(parsed.hostname)) {
+    throw new Error("Registry URLs may not target private or loopback hosts.");
   }
   const res = await fetch(url, {
     headers: { "User-Agent": "design-motion-atlas-codemode" },

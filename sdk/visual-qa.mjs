@@ -42,10 +42,14 @@ export async function verifyRenderedUrl({
     for (const vp of viewports) {
       const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
       const consoleErrors = [];
+      const consoleWarnings = [];
+      const failedRequests = [];
       page.on("console", (msg) => {
         if (msg.type() === "error") consoleErrors.push(msg.text());
+        if (msg.type() === "warning") consoleWarnings.push(msg.text());
       });
       page.on("pageerror", (err) => consoleErrors.push(err.message));
+      page.on("requestfailed", (req) => failedRequests.push(`${req.method()} ${req.url()}: ${req.failure()?.errorText || "failed"}`));
 
       await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
       await page.evaluate(() => document.fonts.ready);
@@ -62,11 +66,39 @@ export async function verifyRenderedUrl({
           0,
           document.documentElement.scrollWidth - window.innerWidth
         );
+        const unnamedButtons = Array.from(document.querySelectorAll("button,a,input,select,textarea"))
+          .filter((el) => {
+            if (el.hidden || el.getAttribute("aria-hidden") === "true") return false;
+            const label = el.getAttribute("aria-label") || el.textContent?.trim() || el.getAttribute("title") || el.getAttribute("placeholder") || "";
+            return label.length === 0;
+          })
+          .length;
+        const undersizedTapTargets = Array.from(document.querySelectorAll("button,a,input,select"))
+          .filter((el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.width > 0 && rect.height > 0 && (rect.width < 44 || rect.height < 44);
+          })
+          .map((el) => el.outerHTML.slice(0, 180));
+        const overlapCount = Array.from(document.querySelectorAll("body *"))
+          .filter((el) => {
+            const style = getComputedStyle(el);
+            return style.position === "fixed" || style.position === "sticky";
+          })
+          .filter((el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.width > window.innerWidth || rect.height > window.innerHeight || rect.left < -1 || rect.top < -1;
+          })
+          .length;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         return {
           imageCount: imgs.length,
           brokenImages,
           loadedFonts: [...new Set(loadedFonts)],
           horizontalOverflowPx,
+          unnamedButtons,
+          undersizedTapTargets,
+          overlapCount,
+          reducedMotion,
         };
       });
 
@@ -79,8 +111,12 @@ export async function verifyRenderedUrl({
       );
       const vpPassed =
         consoleErrors.length === 0 &&
+        failedRequests.length === 0 &&
         metrics.brokenImages.length === 0 &&
         metrics.horizontalOverflowPx <= 1 &&
+        metrics.unnamedButtons === 0 &&
+        metrics.overlapCount === 0 &&
+        metrics.undersizedTapTargets.length === 0 &&
         missingFonts.length === 0;
 
       if (!vpPassed) report.passed = false;
@@ -89,6 +125,8 @@ export async function verifyRenderedUrl({
         passed: vpPassed,
         screenshotPath,
         consoleErrors,
+        consoleWarnings,
+        failedRequests,
         missingFonts,
         ...metrics,
       });

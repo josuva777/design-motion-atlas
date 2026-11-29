@@ -17,7 +17,10 @@
     "install:hooks": "node scripts/install-hooks.mjs",
     "add:ref": "node scripts/add-reference.mjs",
     "add:block": "node scripts/add-block.mjs",
-    "extract:url": "node scripts/extract-free.mjs"
+    "extract:url": "node scripts/extract-free.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit",
+    "audit:changed": "node scripts/detect-slop.mjs --changed"
   },
   "keywords": [
     "mcp",
@@ -39,5 +42,14 @@
     "visual-qa",
     "shadcn-registry"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@gsap/react": "^2.1.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.29",
+    "react": "^19.3.1",
+    "typescript": "^7.0.2"
+  }
 }
