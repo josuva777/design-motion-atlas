@@ -1,8 +1,36 @@
 {
   "name": "design-motion-atlas",
   "version": "8.0.0",
-  "private": true,
   "type": "module",
+  "bin": {
+    "atlas-mcp": "./mcp-server/index.mjs"
+  },
+  "main": "./sdk/index.mjs",
+  "exports": {
+    ".": "./sdk/index.mjs",
+    "./sdk": "./sdk/index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/josuva777/design-motion-atlas.git"
+  },
+  "homepage": "https://github.com/josuva777/design-motion-atlas#readme",
+  "bugs": {
+    "url": "https://github.com/josuva777/design-motion-atlas/issues"
+  },
+  "files": [
+    ".well-known/",
+    "archetypes/",
+    "blocks/",
+    "mcp-server/",
+    "sdk/",
+    "scripts/",
+    "src/",
+    "registry.json"
+  ],
   "description": "Production Code-Mode MCP & Executable SDK for Awwwards/Scroll-as-Video Web, Zomato/Apple-Grade Mobile UI, Context7 Live Docs, Cinema Video Pipelines (rea-video, capsule-cinema, video-shotcraft), and Visual QA",
   "scripts": {
     "mcp": "node mcp-server/index.mjs",
@@ -18,6 +46,7 @@
     "add:ref": "node scripts/add-reference.mjs",
     "add:block": "node scripts/add-block.mjs",
     "extract:url": "node scripts/extract-free.mjs",
+    "dev": "node scripts/serve.mjs",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit",
     "audit:changed": "node scripts/detect-slop.mjs --changed"

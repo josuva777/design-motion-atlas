@@ -1,102 +1,209 @@
+<div align="center">
+
 # Design Motion Atlas
 
-**Dual-mode UI Craft Repository & 3-Tool Code-Mode MCP** for building Awwwards-grade flagship editorial sites, scroll-as-video cinema experiences, tactile consumer mobile apps, and agentic interfaces across Antigravity, Cursor, Claude Code, Codex, Gemini CLI, Windsurf, and GitHub Copilot.
+**The open, executable design system for AI-native interfaces.**
 
-Design Motion Atlas pairs a strict anti-slop design system (**12 domain archetypes**, **Tailwind v4 OKLCH token lock**, **23 registry blocks**, and a **15-rule static scanner**) with a lightweight **3-tool Code-Mode MCP server** (`discover_sdk`, `run_sdk`, `audit_and_verify`) that keeps agent tool schemas under 1,000 tokens while dispatching live library documentation, component registries, video cinema pipelines, and headless browser Visual QA.
+Build flagship web, tactile mobile, scroll-as-video cinema, and agentic products without the generic purple-gradient, glass-card, or wireframe outcomes.
+
+[![CI](https://github.com/josuva777/design-motion-atlas/actions/workflows/atlas-ci.yml/badge.svg)](https://github.com/josuva777/design-motion-atlas/actions/workflows/atlas-ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
+[![MCP](https://img.shields.io/badge/MCP-3_tool_Code_Mode-black.svg)](#mcp-tools)
+
+[Live demo](#live-demo) · [Quick start](#quick-start) · [MCP tools](#mcp-tools) · [Documentation](#documentation) · [Contributing](#contributing)
+
+</div>
 
 ---
 
-## Repository Structure
+## The problem
 
-```text
-design-motion-atlas/
-├── archetypes/                 # 12 domain design contracts (DESIGN.md, ui-spec.yaml, tokens.dtcg.json)
-├── blocks/                     # Production React/TSX motion, WebGL2, scroll-video, mobile & agentic blocks
-├── samples/                    # Full-surface reference blueprints (flagship web, mobile commerce, lyric reel)
-├── examples/                   # Standalone browser demos (examples/showcase.html)
-├── sdk/                        # Executable Code-Mode SDK modules + 28-entry ecosystem-catalog.json
-├── mcp-server/                 # Stdio JSON-RPC 2.0 3-tool Code-Mode MCP server (index.mjs)
-├── scripts/                    # CLI scanners, spec verifiers, project bootstrapper & media/frame tools
-├── tests/                      # End-to-end verification (run-all-tests.mjs) & scanner suite
-├── .well-known/agent-skills/   # Focused modular SKILL.md routers for AI coding agents
-├── src/styles/globals.css      # Tailwind v4 compiler lock, Fontshare/Google Fonts & depth utilities
-├── .mcp.json                   # Pre-wired MCP config (design-motion-atlas, context7, chrome-devtools)
-└── registry.json               # shadcn-compatible block registry
+AI coding agents can generate interfaces quickly, but they repeatedly converge on the same typography, cards, gradients, spacing, and motion patterns. Design Motion Atlas gives agents a stronger operating system:
+
+| Layer | What Atlas provides |
+| --- | --- |
+| Art direction | 12 DTCG archetypes with explicit layout, typography, surface, and motion contracts |
+| Implementation | 22 typed React/TypeScript blocks for web, mobile, cinema, WebGL, and agentic UI |
+| Quality | 15 anti-slop rules plus archetype/token/registry drift verification |
+| Agent access | 3 lightweight MCP tools backed by an executable SDK |
+| Runtime proof | Browser, accessibility, overflow, font, image, console, and media verification |
+
+```mermaid
+flowchart LR
+    Agent[AI coding agent] --> MCP[Atlas MCP]
+    MCP --> Archetypes[12 design archetypes]
+    MCP --> Blocks[Typed motion blocks]
+    MCP --> Docs[Live ecosystem documentation]
+    MCP --> QA[Audit and Visual QA]
+    Archetypes --> Product[Distinctive implementation]
+    Blocks --> Product
+    QA --> Product
 ```
 
----
+## Live demo
 
-## Quickstart
+Run the original interactive showcase locally:
 
-### 1. Connect `.mcp.json`
+```bash
+npm install
+npm run dev
+```
 
-The repository ships with [`.mcp.json`](.mcp.json) configured for three complementary MCP servers:
+Open [http://127.0.0.1:4173/demo](http://127.0.0.1:4173/demo).
 
-| Server | Command | Purpose |
-| :--- | :--- | :--- |
-| `design-motion-atlas` | `node mcp-server/index.mjs` | Exposes `discover_sdk`, `run_sdk`, and `audit_and_verify` across all local archetypes, blocks, and SDK actions. |
-| `context7` | `npx -y @upstash/context7-mcp@latest` | Live Upstash Context7 documentation lookup for GSAP, Lenis, Tailwind v4, React 19, Three.js, and Remotion. |
-| `chrome-devtools` | `npx -y chrome-devtools-mcp@latest` | Live browser inspection, console/FPS telemetry, and `1440x900` + `360x800` visual checks. |
+The demo includes:
 
-You can also start the Code-Mode MCP server directly:
+- A realtime WebGL2 FBM hero
+- Scroll-locked cinema choreography
+- An interactive tactile commerce flow
+- Mobile tab and cart interactions
+- Federated MCP ecosystem browsing
+
+## Quick start
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/josuva777/design-motion-atlas.git
+cd design-motion-atlas
+npm install
+```
+
+### 2. Choose the active archetype
+
+```text
+archetypes/
+├── 01-b2b-fintech-precision
+├── 02-art-editorial-atelier
+├── 03-spatial-webgl-flagship
+├── 04-tactile-consumer-app
+├── 05-luxury-commerce-editorial
+├── 06-agentic-command-workspace
+├── 07-kinetic-brutalist-experimental
+├── 08-interactive-gaming-esports
+├── 09-architecture-industrial-minimal
+├── 10-creator-media-scrollytelling
+├── 11-kinetic-lyric-reel-studio
+└── 12-autonomous-multi-agent-canvas
+```
+
+Each archetype includes `DESIGN.md`, `ui-spec.yaml`, and DTCG `tokens.dtcg.json`.
+
+### 3. Bootstrap a project
+
+```bash
+npm run init:project -- \
+  --primary 03-spatial-webgl-flagship \
+  --secondary 10-creator-media-scrollytelling
+```
+
+### 4. Run the quality gates
+
+```bash
+npm run typecheck
+npm run audit:all
+npm test
+```
+
+## MCP tools
+
+Add `.mcp.json` to an MCP-compatible coding agent or run the server directly:
 
 ```bash
 npm run mcp
+# or, after a package install:
+atlas-mcp
 ```
 
-### 2. Modular Agent Skills (`.well-known/agent-skills/`)
+| Tool | Purpose |
+| --- | --- |
+| `discover_sdk` | Search the ecosystem catalog and list executable SDK actions |
+| `run_sdk` | Dispatch archetype, registry, Context7, media, frame, skill, and Visual QA actions |
+| `audit_and_verify` | Scan source and optionally verify a live URL in desktop and mobile viewports |
 
-To avoid loading every archetype into context at once, route tasks through the focused skills:
+## Repository map
 
-- **`design-motion-atlas`**: Master router and MCP orchestrator ([`SKILL.md`](.well-known/agent-skills/design-motion-atlas/SKILL.md))
-- **`awwwards-editorial-web`**: Display typography, WebGL2 shaders, Lenis + GSAP choreography, and rim-lit surfaces ([`SKILL.md`](.well-known/agent-skills/awwwards-editorial-web/SKILL.md))
-- **`tactile-mobile-app-ui`**: Photo-forward consumer flows, odometer cart steppers, spring bottom sheets, and thumb-zone ergonomics ([`SKILL.md`](.well-known/agent-skills/tactile-mobile-app-ui/SKILL.md))
-- **`scroll-video-cinema`**: Frame-locked scroll-as-video sites and code-drawn cinema pipelines ([`SKILL.md`](.well-known/agent-skills/scroll-video-cinema/SKILL.md))
+```text
+design-motion-atlas/
+├── .github/                 # CI and GitHub community configuration
+├── .well-known/agent-skills # Portable agent skill routers
+├── archetypes/              # 12 domain design contracts
+├── blocks/                  # Typed React motion and interface blocks
+├── docs/                    # Architecture and product documentation
+├── examples/                # Runnable standalone showcase
+├── mcp-server/              # 3-tool JSON-RPC MCP server
+├── motion-specs/            # Detailed motion behavior specifications
+├── samples/                 # Full-surface reference implementations
+├── scripts/                 # Audits, project bootstrap, media, frame, and demo tools
+├── sdk/                     # Executable Code-Mode SDK
+├── src/styles/              # Tailwind v4 and OKLCH design foundation
+├── tests/                   # Unit, contract, MCP, and end-to-end verification
+└── registry.json            # shadcn-compatible block registry
+```
 
-### 3. Scroll-as-Video Cinema Pipeline
+## Core workflows
 
-Build frame-scrubbed Apple/Awwwards-style product stories without relying on fragile `<video currentTime>` seeking:
-
-1. **Reverse-engineer or distil recipes**: Install [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) for shot-by-shot breakdowns or [`JuneYaooo/capsule-cinema`](https://github.com/JuneYaooo/capsule-cinema) for reusable video recipes via `run_sdk("skills.installExternalSkill", { repo: "..." })`.
-2. **Code-drawn Remotion cinema (zero API key)** or **cloud media generation**:
-   - Zero-key Remotion cinema: `run_sdk("skills.installExternalSkill", { repo: "Vincentwei1021/video-shotcraft" })`
-   - Cloud AI video/image generation via [`sdk/media.mjs`](sdk/media.mjs) (strict zero-fake policy—refuses placeholder SVGs; configure `FAL_KEY` or `REPLICATE_API_TOKEN`).
-3. **Slice video to WebP frames with `ffmpeg`**:
-   ```bash
-   npm run video:frames -- --input assets/hero.mp4 --out public/frames --fps 24 --width 1280
-   ```
-4. **Mount the scrubber**: Pass the generated `frames-manifest.json` frame URLs into [`blocks/scroll-video/ScrollVideoScrubber.tsx`](blocks/scroll-video/ScrollVideoScrubber.tsx) inside [`blocks/smooth-scroll/SmoothScrollProvider.tsx`](blocks/smooth-scroll/SmoothScrollProvider.tsx).
-
-### 4. Live Visual QA Gate
-
-[`sdk/visual-qa.mjs`](sdk/visual-qa.mjs) and the `audit_and_verify` MCP tool verify live URLs across `1440x900` (desktop) and `360x800` (mobile) for loaded web fonts (`document.fonts`), broken `<img>` tags, horizontal overflow, console/page errors, and PNG screenshots.
-
-To enable headless Playwright verification locally:
+### Visual QA
 
 ```bash
-npm i -D playwright && npx playwright install chromium
+npx playwright install chromium
+npm run mcp
 ```
 
----
+The Visual QA SDK checks:
 
-## Verification & CLI Commands
+- Desktop and mobile renderability
+- Horizontal overflow
+- Broken images
+- Loaded fonts
+- Console and page errors
+- Failed network requests
+- Accessible control names
+- Minimum tap-target dimensions
+- Fixed/sticky layout overlap
 
-Run the full verification suite and static/spec audits after any change:
+### Frame-locked video
 
 ```bash
-# Full end-to-end suite (15 anti-slop rules, 12 archetypes, 23 registry items, MCP stdio JSON-RPC, zero-fake media, ffmpeg WebP test)
-npm test
-
-# Static 15-rule P0/P1/P2 anti-slop scanner + archetype/token/registry sync verifier
-npm run audit:all
+npm run video:frames -- \
+  --input assets/hero.mp4 \
+  --out public/frames \
+  --fps 24 \
+  --width 1280
 ```
 
-Additional helper scripts in [`package.json`](package.json):
+### Scanner formats
 
 ```bash
-npm run audit:slop      # Run 15-rule anti-slop scanner only
-npm run audit:spec      # Verify archetypes, tokens.dtcg.json, globals.css & registry.json sync
-npm run test:scanner    # Run scanner unit regression tests
-npm run init:project    # Bootstrap a project recipe from a primary + secondary archetype
-npm run install:hooks   # Install Git pre-commit anti-slop hook
+npm run audit:slop
+npm run audit:changed
+node scripts/detect-slop.mjs --json
+node scripts/detect-slop.mjs --sarif
 ```
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Quick start](docs/QUICKSTART.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Roadmap](ROADMAP.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+
+## Contributing
+
+Contributions are welcome. Before opening a pull request:
+
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md).
+2. Keep changes focused and accessible.
+3. Run `npm run typecheck && npm run audit:all && npm test`.
+4. Add focused regressions for behavior changes.
+
+## Star the project
+
+If Design Motion Atlas improves your AI-assisted craft workflow, please give it a star. It helps the project reach more designers and engineers.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
