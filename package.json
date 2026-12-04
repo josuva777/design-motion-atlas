@@ -17,7 +17,7 @@
     "type": "git",
     "url": "git+https://github.com/josuva777/design-motion-atlas.git"
   },
-  "homepage": "https://github.com/josuva777/design-motion-atlas#readme",
+  "homepage": "https://josuva777.github.io/design-motion-atlas/",
   "bugs": {
     "url": "https://github.com/josuva777/design-motion-atlas/issues"
   },
@@ -47,6 +47,7 @@
     "add:block": "node scripts/add-block.mjs",
     "extract:url": "node scripts/extract-free.mjs",
     "dev": "node scripts/serve.mjs",
+    "build:demo": "node scripts/build-demo.mjs",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit",
     "audit:changed": "node scripts/detect-slop.mjs --changed"

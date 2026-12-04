@@ -11,7 +11,7 @@ Build flagship web, tactile mobile, scroll-as-video cinema, and agentic products
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
 [![MCP](https://img.shields.io/badge/MCP-3_tool_Code_Mode-black.svg)](#mcp-tools)
 
-[Live demo](#live-demo) · [Quick start](#quick-start) · [MCP tools](#mcp-tools) · [Documentation](#documentation) · [Contributing](#contributing)
+[Live demo](https://josuva777.github.io/design-motion-atlas/) · [Quick start](#quick-start) · [MCP tools](#mcp-tools) · [Documentation](#documentation) · [Contributing](#contributing)
 
 </div>
 
@@ -43,7 +43,7 @@ flowchart LR
 
 ## Live demo
 
-Run the original interactive showcase locally:
+Try the [live interactive showcase](https://josuva777.github.io/design-motion-atlas/), or run it locally:
 
 ```bash
 npm install
